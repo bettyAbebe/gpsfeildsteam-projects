@@ -1,0 +1,731 @@
+{% extends "base.html" %} {% block title %}Home{% endblock %} {% block content
+%}
+<!-- <h1 align="center">OKAYYYYYYYYY</h1> -->
+
+<form method="POST">
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link " href="{{url_for('views.home')}}">
+          <i class="bi bi-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li><!-- End Dashboard Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-menu-button-wide"></i><span>Field Team</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="{{url_for('views.enumerators')}}">
+              <i class="bi bi-circle"></i><span>Enumerators</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{url_for('views.supervisors')}}">
+              <i class="bi bi-circle"></i><span>Supervisors</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{url_for('views.coordinators')}}">
+              <i class="bi bi-circle"></i><span>Coordinators</span>
+            </a>
+          </li>
+        </ul>
+      </li><!-- End Components Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#forms-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-journal-text"></i><span>Projects</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="forms-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="{{url_for('views.capi_projects')}}">
+              <i class="bi bi-circle"></i><span>Capi Projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{url_for('views.cati_projects')}}">
+              <i class="bi bi-circle"></i><span>Cati Projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{url_for('views.capi_evaluations')}}">
+              <i class="bi bi-circle"></i><span>Capi Evaluations</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{url_for('views.cati_evaluations')}}">
+              <i class="bi bi-circle"></i><span>Cati Evaluations</span>
+            </a>
+          </li>
+        </ul>
+      </li><!-- End Forms Nav -->
+
+      <!-- <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-layout-text-window-reverse"></i><span>Applications</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="{{url_for('views.create_profile')}}">
+              <i class="bi bi-circle"></i><span>Enumerators Application</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="bi bi-circle"></i><span>Supervisors Application</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="bi bi-circle"></i><span>Coordinators Application</span>
+            </a>
+          </li>
+        </ul>
+      </li> -->
+      <!-- End Tables Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-bar-chart"></i><span>Onging Project</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="{{url_for('views.create_project')}}">
+              <i class="bi bi-circle"></i><span>Create Project</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{url_for('views.create_profile')}}">
+              <i class="bi bi-circle"></i><span>Create Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="bi bi-circle"></i><span>Follow Up</span>
+            </a>
+          </li>
+        </ul>
+      </li><!-- End Charts Nav -->
+
+      <li class="nav-heading">Pages</li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{url_for('views.users_profile')}}">
+          <i class="bi bi-person"></i>
+          <span>Profile</span>
+        </a>
+      </li><!-- End Profile Page Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="#">
+          <i class="bi bi-question-circle"></i>
+          <span>Help</span>
+        </a>
+      </li><!-- End F.A.Q Page Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="#">
+          <i class="bi bi-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </li><!-- End Contact Page Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{url_for('views.register')}}">
+          <i class="bi bi-card-list"></i>
+          <span>Register</span>
+        </a>
+      </li><!-- End Register Page Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" id="login" href="/login">
+          <i class="bi bi-box-arrow-in-right"></i>
+          <span>Login</span>
+        </a>
+      </li><!-- End Login Page Nav -->
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+
+
+  <main id="main" class="main">
+
+    <div class="pagetitle">
+      <h1>Dashboard</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Dashboard</li>
+        </ol>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <section class="section dashboard">
+      <div class="row">
+
+        <!-- Left side columns -->
+        <div class="col-lg-8">
+          <div class="row">
+
+            <!-- Sales Card -->
+            <div class="col-xxl-4 col-md-6">
+              <div class="card info-card sales-card">
+
+                <div class="filter">
+                  <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                    <li class="dropdown-header text-start">
+                      <h6>Filter</h6>
+                    </li>
+
+                    <li><a class="dropdown-item" href="#">Men</a></li>
+                    <li><a class="dropdown-item" href="#">Women</a></li>
+                    <li><a class="dropdown-item" href="#">All</a></li>
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <h5 class="card-title">Enumerators <span>| All</span></h5>
+
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-people"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6>{{ (qenums | length) + (qtenums | length) + 1000 }}</h6>
+                      <span class="text-primary small pt-1 fw-bold">{{ebachp}}%</span> <span class="text-muted small pt-2 ps-1">with bachelor</span><br>
+                      <span class="text-primary small pt-1 fw-bold">{{emasp}}%</span> <span class="text-muted small pt-2 ps-1">with masters</span>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- End Sales Card -->
+
+            <!-- Revenue Card -->
+            <div class="col-xxl-4 col-md-6">
+              <div class="card info-card revenue-card">
+
+                <div class="filter">
+                  <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                    <li class="dropdown-header text-start">
+                      <h6>Filter</h6>
+                    </li>
+
+                    <li><a class="dropdown-item" href="#">Men</a></li>
+                    <li><a class="dropdown-item" href="#">Women</a></li>
+                    <li><a class="dropdown-item" href="#">All</a></li>
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <h5 class="card-title">Supervisors <span>| All</span></h5>
+
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-people"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6>{{ supe | length }}</h6>
+                      <span class="text-success small pt-1 fw-bold">{{sbachp}}%</span> <span class="text-muted small pt-2 ps-1">with bachelor</span><br>
+                      <span class="text-success small pt-1 fw-bold">{{smasp}}%</span> <span class="text-muted small pt-2 ps-1">with masters</span>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- End Revenue Card -->
+
+            <!-- Customers Card -->
+            <div class="col-xxl-4 col-xl-12">
+
+              <div class="card info-card customers-card">
+
+                <div class="filter">
+                  <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                    <li class="dropdown-header text-start">
+                      <h6>Filter</h6>
+                    </li>
+
+                    <li><a class="dropdown-item" href="#">Men</a></li>
+                    <li><a class="dropdown-item" href="#">Women</a></li>
+                    <li><a class="dropdown-item" href="#">All</a></li>
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <h5 class="card-title">Coordinators <span>| All</span></h5>
+
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-people"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6>{{ coor | length }}</h6>
+                      <span class="text-danger small pt-1 fw-bold">{{cbachp}}%</span> <span class="text-muted small pt-2 ps-1">with bachelor</span><br>
+                      <span class="text-danger small pt-1 fw-bold">{{cmasp}}%</span> <span class="text-muted small pt-2 ps-1">with masters</span>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div><!-- End Customers Card -->
+
+
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">Across Languages</h5>
+    
+                  <!-- Column Chart -->
+                  <div id="columnChart"></div>
+    
+                  <script>
+                    var len_one_qlt = '{{lqenums[0]}}'
+                    var len_two_qlt = '{{lqenums[1]}}'
+                    var len_three_qlt = '{{lqenums[2]}}'
+                    var len_four_qlt= '{{lqenums[3]}}'
+                    var len_five_qlt= '{{lqenums[4]}}'
+                    var len_six_qlt= '{{lqenums[5]}}'
+                    var len_seven_qlt= '{{lqenums[6]}}'
+                    var len_eight_qlt= '{{lqenums[7]}}'
+                    var len_nine_qlt= '{{lqenums[8]}}'
+                    var len_ten_qlt= '{{lqenums[9]}}'
+                    var len_eleven_qlt= '{{lqenums[10]}}'
+                    var len_twelve_qlt= '{{lqenums[11]}}'
+
+                    var len_one_qnt = '{{lqnenums[0]}}'
+                    var len_two_qnt = '{{lqnenums[1]}}'
+                    var len_three_qnt = '{{lqnenums[2]}}'
+                    var len_four_qnt= '{{lqnenums[3]}}'
+                    var len_five_qnt= '{{lqnenums[4]}}'
+                    var len_six_qnt= '{{lqnenums[5]}}'
+                    var len_seven_qnt= '{{lqnenums[6]}}'
+                    var len_eight_qnt= '{{lqnenums[7]}}'
+                    var len_nine_qnt= '{{lqnenums[8]}}'
+                    var len_ten_qnt= '{{lqnenums[9]}}'
+                    var len_eleven_qnt= '{{lqnenums[10]}}'
+                    var len_twelve_qnt= '{{lqnenums[11]}}'
+
+                    var len_one_en = '{{lenums[0]}}'
+                    var len_two_en = '{{lenums[1]}}'
+                    var len_three_en = '{{lenums[2]}}'
+                    var len_four_en= '{{lenums[3]}}'
+                    var len_five_en= '{{lenums[4]}}'
+                    var len_six_en= '{{lenums[5]}}'
+                    var len_seven_en= '{{lenums[6]}}'
+                    var len_eight_en= '{{lenums[7]}}'
+                    var len_nine_en= '{{lenums[8]}}'
+                    var len_ten_en= '{{lenums[9]}}'
+                    var len_eleven_en= '{{lenums[10]}}'
+                    var len_twelve_en= '{{lenums[11]}}'
+                    
+                    
+                    var len_one_sp = '{{lsupers[0]}}'
+                    var len_two_sp = '{{lsupers[1]}}'
+                    var len_three_sp = '{{lsupers[2]}}'
+                    var len_four_sp = '{{lsupers[3]}}'
+                    var len_five_sp = '{{lsupers[4]}}'
+                    var len_six_sp= '{{lsupers[5]}}'
+                    var len_seven_sp= '{{lsupers[6]}}'
+                    var len_eight_sp= '{{lsupers[7]}}'
+                    var len_nine_sp= '{{lsupers[8]}}'
+                    var len_ten_sp= '{{lsupers[9]}}'
+                    var len_eleven_sp= '{{lsupers[10]}}'
+                    var len_twelve_sp= '{{lsupers[11]}}'
+
+                    var len_one_cr = '{{lcoors[0]}}'
+                    var len_two_cr = '{{lcoors[1]}}'
+                    var len_three_cr = '{{lcoors[2]}}'
+                    var len_four_cr = '{{lcoors[3]}}'
+                    var len_five_cr = '{{lcoors[4]}}'
+                    var len_six_cr= '{{lcoors[5]}}'
+                    var len_seven_cr= '{{lcoors[6]}}'
+                    var len_eight_cr= '{{lcoors[7]}}'
+                    var len_nine_cr= '{{lcoors[8]}}'
+                    var len_ten_cr= '{{lcoors[9]}}'
+                    var len_eleven_cr= '{{lcoors[10]}}'
+                    var len_twelve_cr= '{{lcoors[11]}}'
+
+
+                    const len_sl = [];
+                    document.addEventListener("DOMContentLoaded", () => {
+                      new ApexCharts(document.querySelector("#columnChart"), {
+                        series: [{
+                          name: 'Enumerators',
+                          data: [len_one_en,len_two_en,len_three_en,len_four_en,len_five_en,len_six_en,len_seven_en,len_eight_en,len_nine_en,len_ten_en,len_eleven_en,len_twelve_en]
+                        }, {
+                          name: 'Supervisors',
+                          data: [len_one_sp,len_two_sp,len_three_sp,len_four_sp,len_five_sp,len_six_sp,len_seven_sp,len_eight_sp,len_nine_sp,len_ten_sp,len_eleven_sp,len_twelve_sp]
+                        }, {
+                          name: 'Coordinators',
+                          data: [len_one_cr,len_two_cr,len_three_cr,len_four_cr,len_five_cr,len_six_cr,len_seven_cr,len_eight_cr,len_nine_cr,len_ten_cr,len_eleven_cr,len_twelve_cr]
+                        }],
+                        chart: {
+                          type: 'bar',
+                          height: 350
+                        },
+                        plotOptions: {
+                          bar: {
+                            horizontal: false,
+                            columnWidth: '55%',
+                            endingShape: 'rounded'
+                          },
+                        },
+                        dataLabels: {
+                          enabled: false
+                        },
+                        stroke: {
+                          show: true,
+                          width: 2,
+                          colors: ['transparent']
+                        },
+                        xaxis: {
+                          categories: ['A.Oromo', 'Afarigna', 'Agnwak', 'Amharic', 'Gamao', 'Guragenga', 'Hadiya', 'Nuer', 'Sidamigna','Somaligna','Tigrigna','Wolayta'],
+                        },
+                        yaxis: {
+                          title: {
+                            text: '# (registered)'
+                          }
+                        },
+                        fill: {
+                          opacity: 1
+                        },
+                        tooltip: {
+                          y: {
+                            formatter: function(val) {
+                              return "# " + val + " registered"
+                            }
+                          }
+                        }
+                      }).render();
+                    });
+                  </script>
+                  <!-- End Column Chart -->
+    
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Reports -->
+            <div class="col-12">
+              <div class="card">
+
+
+                <div class="card-body">
+                  <h5 class="card-title">Field Activities<span>/over the past five years</span></h5>
+
+                  <!-- Line Chart -->
+                  <div id="reportsChart"></div>
+
+                  <script>
+
+
+                    var strDate = new Date(); // By default Date empty constructor give you Date.now
+                    var shortYear = strDate.getFullYear(); 
+                    // Add this line
+                    var twoDigitYear = shortYear.toString().substr(-4);
+                    var thisYear_n = Number(twoDigitYear)
+                    var lastyear_n = thisYear_n-1
+                    var twoyear_n = lastyear_n-1
+                    var threeyear_n = twoyear_n-1
+                    var fouryear_n = threeyear_n-1
+                    var fiveyear_n = fouryear_n-1
+
+                    let year = twoDigitYear;
+                    let lastyear = lastyear_n.toString();
+                    let twoyear = twoyear_n.toString();
+                    let threeyear = threeyear_n.toString();
+                    let fouryear = fouryear_n.toString();
+                    let fiveyear = fiveyear_n.toString();
+
+
+                    document.addEventListener("DOMContentLoaded", () => {
+                      // const currentYear = date.getFullYear();
+                      new ApexCharts(document.querySelector("#reportsChart"), {
+                        series: [{
+                          name: 'Qualitative research',
+                          data: [2, 4, 8, 5, 4, 8],
+                        }, {
+                          name: 'Quantitative research',
+                          data: [1, 3, 4, 8, 9, 5]
+                        }, {
+                          name: 'Other projects',
+                          data: [1, 1, 3, 1, 3, 2]
+                        }],
+                        chart: {
+                          height: 350,
+                          type: 'area',
+                          toolbar: {
+                            show: false
+                          },
+                        },
+                        markers: {
+                          size: 4
+                        },
+                        colors: ['#4154f1', '#2eca6a', '#ff771d'],
+                        fill: {
+                          type: "gradient",
+                          gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.3,
+                            opacityTo: 0.4,
+                            stops: [0, 90, 100]
+                          }
+                        },
+                        dataLabels: {
+                          enabled: false
+                        },
+                        stroke: {
+                          curve: 'smooth',
+                          width: 2
+                        },
+                        xaxis: {
+                          type: 'datetime',
+                          categories: [fiveyear, fouryear, threeyear, twoyear, lastyear, year]
+                        },
+                        tooltip: {
+                          x: {
+                            format: 'yy'
+                          },
+                        }
+                      }).render();
+                    });
+                  </script>
+                  <!-- End Line Chart -->
+
+                </div>
+
+              </div>
+            </div><!-- End Reports -->
+
+            <!-- Recent Sales -->
+            <div class="col-12">
+              <div class="card recent-sales overflow-auto">
+
+                <!-- Take_003_end -->
+                <div class="card-body">
+                  <h5 class="card-title">Search <span>| All</span></h5>
+
+                </div>
+
+              </div>
+            </div><!-- End Recent Sales -->
+
+          </div>
+        </div><!-- End Left side columns -->
+
+        <!-- Right side columns -->
+        <div class="col-lg-4">
+
+          <!-- Recent Projects -->
+          <div class="card">
+            <div class="filter">
+              <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                <li class="dropdown-header text-start">
+                  <h6>Filter</h6>
+                </li>
+
+                <li><a class="dropdown-item" href="#">This Year</a></li>
+                <li><a class="dropdown-item" href="#">Past Two Years</a></li>
+                <li><a class="dropdown-item" href="#">Past Five Years</a></li>
+              </ul>
+            </div>
+
+            <div class="card-body pb-0">
+              <h5 class="card-title">Recent Projects <span>| All</span></h5>
+              
+              <div class="news">
+                {% set max_items = 6 %}
+                {% for projects in projects|reverse %}
+                
+                {% if max_items > loop.index %}
+                <div class="post-item clearfix">
+                  <img src="assets/img/news-1.jpg" alt="">
+                  <h4><a href="#">{{projects.project_name}}</a></h4>
+                  <p>{{projects.description | truncate(100)}}</p>
+                </div>
+
+                {% endif %}
+
+                {% endfor %}
+
+              </div><!-- End sidebar recent posts-->
+
+            </div>
+          </div><!-- End Recent Projects -->
+
+          <!-- Website Traffic -->
+          <div class="card">
+
+
+            <!-- <p>Counter: <span id="counter">{{renums[0]}}</span></p> -->
+
+            <div class="card-body pb-0">
+              <h5 class="card-title">Across Regions<span>| all</span></h5>
+
+              <canvas id="doubleDoughnutChart" style="min-height: 350px;" class="echart"></canvas>
+
+                
+              <!-- Script to create the double doughnut chart -->
+              <script>
+  
+                // Data for the chart (example data)
+                var len_rone_en = '{{renums[0]}}'
+                var len_rtwo_en = '{{renums[1]}}'
+                var len_rthree_en = '{{renums[2]}}'
+                var len_rfour_en= '{{renums[3]}}'
+                var len_rfive_en= '{{renums[4]}}'
+                var len_rsix_en= '{{renums[5]}}'
+                var len_rseven_en= '{{renums[6]}}'
+                var len_reight_en= '{{renums[7]}}'
+                var len_rnine_en= '{{renums[8]}}'
+                var len_rten_en= '{{renums[9]}}'
+                var len_releven_en= '{{renums[10]}}'
+                var len_rtwelve_en= '{{renums[11]}}'
+                
+                var len_rone_sp = '{{rsupers[0]}}'
+                var len_rtwo_sp = '{{rsupers[1]}}'
+                var len_rthree_sp = '{{rsupers[2]}}'
+                var len_rfour_sp = '{{rsupers[3]}}'
+                var len_rfive_sp = '{{rsupers[4]}}'
+                var len_rsix_sp= '{{rsupers[5]}}'
+                var len_rseven_sp= '{{rsupers[6]}}'
+                var len_reight_sp= '{{rsupers[7]}}'
+                var len_rnine_sp= '{{rsupers[8]}}'
+                var len_rten_sp= '{{rsupers[9]}}'
+                var len_releven_sp= '{{rsupers[10]}}'
+                var len_rtwelve_sp= '{{rsupers[11]}}'
+                
+                var data = {
+                  labels: ["Addis Ababa", "Afar", "Amhara", "Benishangul-Gumuz", "Dire Dawa","Gambella","Harari","Oromia","Sidama","SNNPR","Somali","Tigray"],
+                  datasets: [{
+                    label: 'Enumerators',
+                    data: [len_rone_en,len_rtwo_en,len_rthree_en,len_rfour_en,len_rfive_en,len_rsix_en,len_rseven_en,len_reight_en,len_rnine_en,len_rten_en,len_releven_en,len_rtwelve_en],
+                    backgroundColor: [
+                      "#F0F0F0",  // WhiteSmoke
+                      "#DCDCDC",  // Gainsboro
+                      "#D3D3D3",  // LightGray
+                      "#C0C0C0",  // Silver
+                      "#A9A9A9",  // DarkGray
+                      "#808080",  // Gray
+                      "#696969",  // DimGray
+                      "#778899",  // LightSlateGray
+                      "#708090",  // SlateGray
+                      "#2F4F4F",  // DarkSlateGray
+                      "#1E90FF",  // DodgerBlue
+                      "#000080"   // Navy
+                    ],
+                    hoverOffset: 4
+                  }, {
+                    label: 'Supervisors',
+                    data: [len_rone_sp,len_rtwo_sp,len_rthree_sp,len_rfour_sp,len_rfive_sp,len_rsix_sp,len_rseven_sp,len_reight_sp,len_rnine_sp,len_rten_sp,len_releven_sp,len_rtwelve_sp],
+                    backgroundColor: [
+                      "#F5F5F5",  // Lighter WhiteSmoke
+                      "#ECECEC",  // Lighter Gainsboro
+                      "#E1E1E1",  // Lighter LightGray
+                      "#D8D8D8",  // Lighter Silver
+                      "#CCCCCC",  // Lighter DarkGray
+                      "#BEBEBE",  // Lighter Gray
+                      "#B3B3B3",  // Lighter DimGray
+                      "#C0C4CD",  // Lighter LightSlateGray
+                      "#C5CCD6",  // Lighter SlateGray
+                      "#AAB2B9",  // Lighter DarkSlateGray
+                      "#6B9CC2",  // Lighter DodgerBlue
+                      "#3F4F65"   // Lighter Navy
+                    ],
+                    hoverOffset: 4
+                  }]
+                };
+
+
+
+
+                // Configuration for the chart
+                var config = {
+                  type: 'doughnut',
+                  data: data,
+                  options: {
+                    responsive: true,
+                    plugins: {
+                      legend: {
+                        position: 'right',
+                      },
+                      tooltips: {
+                        callbacks: {
+                          label: function(tooltipItem) {
+                            return tooltipItem.label + ': ' + tooltipItem.raw.toFixed(2);
+                          }
+                        }
+                      }
+                    },
+                    elements: {
+                      arc: {
+                        // For doughnut charts, rounded edges
+                        borderRadius: 1, // Increase this value for more curvature
+                      }
+                    }
+                  }
+                };
+            
+                // // Create the chart
+                var myChart = new Chart(
+                  document.getElementById("doubleDoughnutChart"),
+                  config
+                );
+                
+              </script>
+
+              <br>
+            </div>
+
+          </div><!-- End Website Traffic -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </div><!-- End Right side columns -->
+
+      </div>
+    </section>
+  </main>
+
+
+
+
+
+
+
+</form>
+{% endblock %}

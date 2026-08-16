@@ -1,0 +1,264 @@
+{% extends "base.html" %} {% block title %}Create Profile{% endblock %} {% block content
+    %}
+    
+    <form method="POST">
+    
+      <!-- ======= Sidebar ======= -->
+      <aside id="sidebar" class="sidebar">
+    
+        <ul class="sidebar-nav" id="sidebar-nav">
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.home')}}">
+              <i class="bi bi-grid"></i>
+              <span>Dashboard</span>
+            </a>
+          </li><!-- End Dashboard Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-menu-button-wide"></i><span>Field Team</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.enumerators')}}">
+                  <i class="bi bi-circle"></i><span>Enumerators</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.supervisors')}}">
+                  <i class="bi bi-circle"></i><span>Supervisors</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.coordinators')}}">
+                  <i class="bi bi-circle"></i><span>Coordinators</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Components Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#forms-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-journal-text"></i><span>Projects</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="forms-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.capi_projects')}}">
+                  <i class="bi bi-circle"></i><span>Capi Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.cati_projects')}}">
+                  <i class="bi bi-circle"></i><span>Cati Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.capi_evaluations')}}">
+                  <i class="bi bi-circle"></i><span>Capi Evaluations</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.cati_evaluations')}}">
+                  <i class="bi bi-circle"></i><span>Cati Evaluations</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Forms Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-layout-text-window-reverse"></i><span>Applications</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.create_profile')}}">
+                  <i class="bi bi-circle"></i><span>Enumerators Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Supervisors Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Coordinators Application</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Tables Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-bar-chart"></i><span>Evaluations</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="charts-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.create_profile')}}" class="active">
+                  <i class="bi bi-circle"></i><span>Create Profile</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Follow Up</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Charts Nav -->
+    
+          <li class="nav-heading">Pages</li>
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.users_profile')}}">
+              <i class="bi bi-person"></i>
+              <span>Profile</span>
+            </a>
+          </li><!-- End Profile Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-question-circle"></i>
+              <span>Help</span>
+            </a>
+          </li><!-- End F.A.Q Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-envelope"></i>
+              <span>Contact</span>
+            </a>
+          </li><!-- End Contact Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.register')}}">
+              <i class="bi bi-card-list"></i>
+              <span>Register</span>
+            </a>
+          </li><!-- End Register Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" id="login" href="/login">
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Login</span>
+            </a>
+          </li><!-- End Login Page Nav -->
+    
+        </ul>
+    
+      </aside><!-- End Sidebar-->
+    
+    
+      <main id="main" class="main">
+
+
+        <div class="pagetitle">
+            <h1>Create Profile</h1>
+            <nav>
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item">Profiles</li>
+                <li class="breadcrumb-item active">Create Profile</li>
+              </ol>
+            </nav>
+          </div><!-- End Page Title -->
+      
+          <section class="section">
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                          <h5 class="card-title">Create Profile </h5>
+            
+                          <!-- General Form Elements -->
+                          <form>
+                            <div class="row mb-3">
+                                <label class="col-sm-2 col-form-label">Select Project</label>
+                                <div class="col-sm-10">
+                                  <select class="form-select" aria-label="Default select example">
+                                    <option selected>Open this select menu</option>
+                                    {% for project in onging_project %}
+                                    
+                                    <option value={{project.project_id}}>{{project.project_name}}</option>
+                                    
+                                    {% endfor %}
+                                  </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label class="col-sm-2 col-form-label">Select Supervisors</label>
+                                <div class="col-sm-10">
+                                  <select class="form-select" aria-label="Default select example">
+                                    <option selected>Open this select menu</option>
+                                    <option value="1">Supervisor One</option>
+                                    <option value="2">Supervisor Two</option>
+                                    <option value="3">Supervisor Three</option>
+                                  </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label class="col-sm-2 col-form-label">Username</label>
+                                <div class="col-sm-10">
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text" id="basic-addon1">@</span>
+                                        <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label for="inputPassword" class="col-sm-2 col-form-label">Password</label>
+                                <div class="col-sm-10">
+                                  <input type="password" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label for="inputPassword" class="col-sm-2 col-form-label">Password confirm</label>
+                                <div class="col-sm-10">
+                                    <input type="password" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label for="inputDate" class="col-sm-2 col-form-label">Expiration Date</label>
+                                <div class="col-sm-10">
+                                  <input type="date" class="form-control">
+                                </div>
+                            </div>
+
+                            
+            
+                            <div class="row mb-3">
+                              <label class="col-sm-2 col-form-label">Submit</label>
+                              <div class="col-sm-10">
+                                <button type="submit" class="btn btn-primary">Submit Form</button>
+                              </div>
+                            </div>
+            
+                          </form><!-- End General Form Elements -->
+            
+                        </div>
+                    </div>
+    
+                </div>
+            </div>
+    
+        </section>
+        
+
+
+      </main>
+
+
+
+
+
+
+
+    </form>
+    {% endblock %}
+    

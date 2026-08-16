@@ -1,0 +1,755 @@
+{% extends "base.html" %} {% block title %}Enumerators{% endblock %} {% block content
+  %}
+
+  
+  <form method="POST">
+  
+    <!-- ======= Sidebar ======= -->
+    <aside id="sidebar" class="sidebar">
+
+      <ul class="sidebar-nav" id="sidebar-nav">
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="{{url_for('views.home')}}">
+            <i class="bi bi-grid"></i>
+            <span>Dashboard</span>
+          </a>
+        </li><!-- End Dashboard Nav -->
+        
+        <li class="nav-item">
+          <a class="nav-link" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-menu-button-wide"></i><span>Field Team</span><i class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="components-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+            <li>
+              <a href="{{url_for('views.enumerators')}}" class="active">
+                <i class="bi bi-circle"></i><span>Enumerators</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{url_for('views.supervisors')}}" >
+                <i class="bi bi-circle"></i><span>Supervisors</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{url_for('views.coordinators')}}">
+                <i class="bi bi-circle"></i><span>Coordinators</span>
+              </a>
+            </li>
+          </ul>
+        </li><!-- End Components Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" data-bs-target="#forms-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-journal-text"></i><span>Projects</span><i class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="forms-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+            <li>
+              <a href="{{url_for('views.capi_projects')}}">
+                <i class="bi bi-circle"></i><span>Capi Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{url_for('views.cati_projects')}}">
+                <i class="bi bi-circle"></i><span>Cati Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{url_for('views.capi_evaluations')}}">
+                <i class="bi bi-circle"></i><span>Capi Evaluations</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{url_for('views.cati_evaluations')}}">
+                <i class="bi bi-circle"></i><span>Cati Evaluations</span>
+              </a>
+            </li>
+          </ul>
+        </li><!-- End Forms Nav -->
+
+        <!-- <li class="nav-item">
+          <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-layout-text-window-reverse"></i><span>Applications</span><i class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+            <li>
+              <a href="{{url_for('views.create_profile')}}">
+                <i class="bi bi-circle"></i><span>Enumerators Application</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i><span>Supervisors Application</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i><span>Coordinators Application</span>
+              </a>
+            </li>
+          </ul>
+        </li> -->
+        <!-- End Tables Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-bar-chart"></i><span>Onging Project</span><i class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i><span>Create Project</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{url_for('views.create_profile')}}">
+                <i class="bi bi-circle"></i><span>Create Profile</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i><span>Follow Up</span>
+              </a>
+            </li>
+          </ul>
+        </li><!-- End Charts Nav -->
+
+        <li class="nav-heading">Pages</li>
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="{{url_for('views.users_profile')}}">
+            <i class="bi bi-person"></i>
+            <span>Profile</span>
+          </a>
+        </li><!-- End Profile Page Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="#">
+            <i class="bi bi-question-circle"></i>
+            <span>Help</span>
+          </a>
+        </li><!-- End F.A.Q Page Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="#">
+            <i class="bi bi-envelope"></i>
+            <span>Contact</span>
+          </a>
+        </li><!-- End Contact Page Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="{{url_for('views.register')}}">
+            <i class="bi bi-card-list"></i>
+            <span>Register</span>
+          </a>
+        </li><!-- End Register Page Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" id="login" href="/login">
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span>Login</span>
+          </a>
+        </li><!-- End Login Page Nav -->
+
+      </ul>
+
+    </aside><!-- End Sidebar-->
+  
+  
+    <main id="main" class="main">
+  
+      <div class="pagetitle">
+        <h1>Enumerators</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active">Field Team</li>
+            <li class="breadcrumb-item active">Enumerators</li>
+          </ol>
+        </nav>
+      </div><!-- End Page Title -->
+  
+  
+      <section class="section dashboard">
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="row">
+              <!-- Sales Card -->
+              <div class="col">
+                <div class="card info-card sales-card">
+
+                  <div class="filter">
+                    <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                      <li class="dropdown-header text-start">
+                        <h6>Filter</h6>
+                      </li>
+
+                      <li><a class="dropdown-item" href="#">Men</a></li>
+                      <li><a class="dropdown-item" href="#">Women</a></li>
+                      <li><a class="dropdown-item" href="#">All</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <h5 class="card-title">Qualitative Enumerators <span>| All</span></h5>
+
+                    <div class="d-flex align-items-center">
+                      <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <div class="ps-3">
+                        <h6>{{ all_qual | length }}</h6>
+                        <span class="text-primary small pt-1 fw-bold">{{qbachp}}%</span> <span class="text-muted small pt-2 ps-1">with bachelor</span><br>
+                        <span class="text-primary small pt-1 fw-bold">{{qmasp}}%</span> <span class="text-muted small pt-2 ps-1">with masters</span>
+
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div><!-- End Sales Card -->
+
+
+              <!-- Sales Card -->
+              <div class="col">
+                <div class="card info-card sales-card">
+
+                  <div class="filter">
+                    <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                      <li class="dropdown-header text-start">
+                        <h6>Filter</h6>
+                      </li>
+
+                      <li><a class="dropdown-item" href="#">Men</a></li>
+                      <li><a class="dropdown-item" href="#">Women</a></li>
+                      <li><a class="dropdown-item" href="#">All</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="card-body">
+                    <h5 class="card-title">Quantitative Enumerators <span>| All</span></h5>
+
+                    <div class="d-flex align-items-center">
+                      <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <div class="ps-3">
+                        <h6>1{{ all_quant | length }}</h6>
+                        <span class="text-primary small pt-1 fw-bold">{{qnbachp}}%</span> <span class="text-muted small pt-2 ps-1">with bachelor</span><br>
+                        <span class="text-primary small pt-1 fw-bold">{{qnmasp}}%</span> <span class="text-muted small pt-2 ps-1">with masters</span>
+
+                      </div>
+                    </div>
+                    
+                  </div>
+
+                </div>
+              </div><!-- End Sales Card -->
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Search For Enumerators</h5>
+
+                <!-- Horizontal Form -->
+                <form>
+                  <div class="row">
+                    <div class="col">
+                      <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Region</label>
+                        <div class="col-sm-8">
+                          <select class="form-select" aria-label=".form-select-sm example" id="region" name="region">
+                            <option value="all" selected>Show in all</option>
+                            <option value="1">Addis Ababa</option>
+                            <option value="2">Afar</option>
+                            <option value="3">Amhara</option>
+                            <option value="4">Benishangul-Gumuz</option>
+                            <option value="5">Dire Dawa</option>
+                            <option value="6">Gambella</option>
+                            <option value="7">Harari</option>
+                            <option value="8">Oromia</option>
+                            <option value="9">Sidama</option>
+                            <option value="10">SNNPR</option>
+                            <option value="11">Somali</option>
+                            <option value="12">Tigray</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Gender</label>
+                        <div class="col-sm-8">
+                          <select class="form-select" aria-label=".form-select-sm example" id="gender_enums" name="gender_enums">
+                            <option value="all" selected>Show in all</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row mb-3">
+                    <legend class="col-form-label col-sm-2 pt-0">Language</legend>
+                    <div class="col-sm-10">
+                      <div class="row">
+                        <div class="col">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck1" name="gridCheck1" value="Afan Oromo">
+                            <label class="form-check-label" for="gridCheck1">
+                              Afan Oromo
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck2" name="gridCheck2" value="Afarigna">
+                            <label class="form-check-label" for="gridCheck2">
+                              Afarigna
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck3" name="gridCheck3" value="Agnwak">
+                            <label class="form-check-label" for="gridCheck3">
+                              Agnwak
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck4" name="gridCheck4" value="Amharic">
+                            <label class="form-check-label" for="gridCheck4">
+                              Amharic
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck5" name="gridCheck5" value="English">
+                            <label class="form-check-label" for="gridCheck5">
+                              English
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck6" name="gridCheck6" value="Gamao">
+                            <label class="form-check-label" for="gridCheck6">
+                              Gamao
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck7" name="gridCheck7" value="Guragenga">
+                            <label class="form-check-label" for="gridCheck7">
+                              Guragenga
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col">
+                          
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck8" name="gridCheck8" value="Hadiya">
+                            <label class="form-check-label" for="gridCheck8">
+                              Hadiya
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck9" name="gridCheck9" value="Nuer">
+                            <label class="form-check-label" for="gridCheck9">
+                              Nuer
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck10" name="gridCheck10" value="Sidamigna">
+                            <label class="form-check-label" for="gridCheck10">
+                              Sidamigna
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck11" name="gridCheck11" value="Somaligna">
+                            <label class="form-check-label" for="gridCheck11">
+                              Somaligna
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck12" name="gridCheck12" value="Tigrigna">
+                            <label class="form-check-label" for="gridCheck12">
+                              Tigrigna
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck13" name="gridCheck13" value="Wolayta">
+                            <label class="form-check-label" for="gridCheck13">
+                              Wolayta
+                            </label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="choice" name="choice" value="choice">
+                            <label class="form-check-label" for="choice">
+                              Search only with all the languages
+                            </label>
+                          </div>
+  
+                        </div>
+                    </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Projects</label>
+                        <div class="col-sm-8">
+                          <select class="form-select" aria-label=".form-select-sm example" id="project" name="project">
+                            <option value="all" selected>Show regardless</option>
+                            <option value="all_p">Show in all</option>
+                            {% for projects in projects %}
+                            <option value={{projects.project_id}}>{{projects.project_name}}</option>
+                            {%endfor%}
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Position</label>
+                        <div class="col-sm-8">
+                          <select class="form-select" aria-label=".form-select-sm example" id="position" name="position">
+                            <option value="1" selected>Quantitative</option>
+                            <option value="2">Qualitative</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+      
+                  <div class="text-center">
+                    <button type="submit" name="search" id="search" value="search" class="btn btn-primary">Search</button>
+                  </div>
+                </form><!-- End Horizontal Form -->
+
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card" style="height: 658px;">
+              <div class="card-body">
+                <h5 class="card-title">Enumerators Across Regions</h5>
+  
+                <!-- Bar Chart -->
+                <div id="columnChart"></div>
+  
+                <script>
+
+                  var r_aaq = '{{rqenums[0]}}'
+                  var r_afq = '{{rqenums[1]}}'
+                  var r_amq = '{{rqenums[2]}}'
+                  var r_bnq = '{{rqenums[3]}}'
+                  var r_drq = '{{rqenums[4]}}'
+                  var r_gaq = '{{rqenums[5]}}'
+                  var r_hrq = '{{rqenums[6]}}'
+                  var r_orq = '{{rqenums[7]}}'
+                  var r_sdq = '{{rqenums[8]}}'
+                  var r_snq = '{{rqenums[9]}}'
+                  var r_smq = '{{rqenums[10]}}'
+                  var r_tgq = '{{rqenums[11]}}'
+                  
+                  var r_aaqn = '{{rqnenums[0]}}'
+                  var r_afqn = '{{rqnenums[1]}}'
+                  var r_amqn = '{{rqnenums[2]}}'
+                  var r_bnqn = '{{rqnenums[3]}}'
+                  var r_drqn = '{{rqnenums[4]}}'
+                  var r_gaqn = '{{rqnenums[5]}}'
+                  var r_hrqn = '{{rqnenums[6]}}'
+                  var r_orqn = '{{rqnenums[7]}}'
+                  var r_sdqn = '{{rqnenums[8]}}'
+                  var r_snqn = '{{rqnenums[9]}}'
+                  var r_smqn = '{{rqnenums[10]}}'
+                  var r_tgqn = '{{rqnenums[11]}}'
+
+                  
+                  document.addEventListener("DOMContentLoaded", () => {
+                    new ApexCharts(document.querySelector("#columnChart"), {
+                      series: [{
+                        name: 'Qualitative Enumerators',
+                        data: [r_aaq,r_afq,r_amq,r_bnq,r_drq,r_gaq,r_hrq,r_orq,r_orq,r_sdq,r_snq,r_smq,r_tgq]
+                      }, {
+                        name: 'Quantitative Enumerators',
+                        data: [r_aaqn,r_afqn,r_amqn,r_bnqn,r_drqn,r_gaqn,r_hrqn,r_orqn,r_orqn,r_sdqn,r_snqn,r_smqn,r_tgqn]
+                      }],
+                      chart: {
+                        type: 'bar',
+                        height: 550
+                      },
+                      plotOptions: {
+                        bar: {
+                          horizontal: true,
+                          columnWidth: '55%',
+                          endingShape: 'rounded'
+                        },
+                      },
+                      dataLabels: {
+                        enabled: false
+                      },
+                      stroke: {
+                        show: true,
+                        width: 2,
+                        colors: ['transparent']
+                      },
+                      xaxis: {
+                        categories: ['Addis Ababa', 'Afar', 'Amhara', 'Benishangul-Gumuz', 'Dire Dawa', 'Gambella', 'Harari', 'Oromia', 'Sidama','SNNPR','Somali','Tigray'],
+                      },
+                      yaxis: {
+                        title: {
+                          text: '# (registered)'
+                        }
+                      },
+                      fill: {
+                        opacity: 1
+                      },
+                      tooltip: {
+                        y: {
+                          formatter: function(val) {
+                            return "# " + val + " registered"
+                          }
+                        }
+                      }
+                    }).render();
+                  });
+                </script>
+                <!-- End Bar Chart -->
+  
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="section">
+        <div class="row">
+          <div class="col-lg-12">
+  
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">All Enumerators</h5>
+                <p>Here........</p>
+                <!-- Table with stripped rows -->
+                <table class="table datatable">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th>
+                        <b>N</b>ame
+                      </th>
+                      <th>Gender</th>
+                      <th>Languages</th>
+                      <th>Region</th>
+                      <th>Qualification</th>
+                      <th>Position</th>
+                      <th>Registered Projects</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for quant in all_quant %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td><button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#largeModal">
+                        {{quant.firstName}} {{quant.middleName}}
+                      </button></td>
+                      <td>{{quant.sex}}</td>
+                      <td>{{quant.language}}</td>
+                      <td>{{quant.region}}</td>
+                      <td>{{quant.qualification}}</td>
+                      <td>{{quant.position}}</td>
+                      <td>
+                      {% for projects in projects %} 
+                      {% if "'"+ quant.gps_id|string +"'" in projects.enumerators %}
+
+                      <button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target=#{{projects.project_id}}{{quant.gps_id}}>
+                        <b>{{projects.project_name}}</b>
+                      </button>
+                      <br>
+                      <div class="modal fade" id={{projects.project_id}}{{quant.gps_id}} tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <h5 class="modal-title">{{quant.firstName}} {{quant.middleName}} {{quant.lastName}}</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                              
+                              <div class="tab-pane fade show active profile-overview" id="profile-overview">
+                                <h5 class="card-title">{{projects.project_name}} Evaluation here</h5>
+                                <p class="small fst-italic">Overview . . . </p>
+
+
+
+                                {% for tEval_unique in tEval_unique %} 
+                                {% if tEval_unique.project_id == projects.project_id %}
+                                {% if tEval_unique.enum_id == quant.gps_id %}
+
+                      
+                                <div class="row">
+                                  <div class="col tab-pane fade show active profile-overview">
+                                    <h5 class="card-title">Training Evaluation</h5>
+                  
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label ">1. Punctuality, attendance,….etc.</div>
+                                      <div class="col-lg-3 col-md-4"> {{tEval_unique.a1}} </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">2. Active participation</div>
+                                      <div class="col-lg-3 col-md-4"> {{tEval_unique.a2}} </div>
+                                    </div>
+                  
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">3. Correctly answers questions when asked, (Survey's objective & contents of the questionnaire)</div>
+                                      <div class="col-lg-3 col-md-4">{{tEval_unique.a3}}</div>
+                                    </div>
+                  
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">4. Familiar with tablet</div>
+                                      <div class="col-lg-3 col-md-4">{{tEval_unique.a4}}</div>
+                                    </div>
+
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">5. Familiar with (ODK, CSPro..Etc.)</div>
+                                      <div class="col-lg-3 col-md-4">{{tEval_unique.a5}}</div>
+                                    </div>
+
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">Total</div>
+                                      <div class="col-lg-3 col-md-4">{{tEval_unique.total}}</div>
+                                    </div>
+              
+                                  </div>
+                                  
+                                  {% for fEval_unique in fEval_unique %} 
+                                  {% if fEval_unique.project_id == projects.project_id %}
+                                  {% if fEval_unique.enum_id == quant.gps_id %}
+                                  <div class="col tab-pane fade show active profile-overview">
+                                    <h5 class="card-title">Field Evaluation</h5>
+                  
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label ">1. Commitment to meet deadline and working under hardships</div>
+                                      <div class="col-lg-3 col-md-4">{{fEval_unique.b1}}</div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">2. Contribution to a good team spirit</div>
+                                      <div class="col-lg-3 col-md-4">{{fEval_unique.b2}}</div>
+                                    </div>
+                  
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">3. Quality of work (Providing high-quality work on assigned tasks)</div>
+                                      <div class="col-lg-3 col-md-4">{{fEval_unique.b3}}</div>
+                                    </div>
+                  
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">4. Openness for criticism and a commitment to timely improvements</div>
+                                      <div class="col-lg-3 col-md-4">{{fEval_unique.b4}}</div>
+                                    </div>
+                  
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">5. Address data quality issues on time</div>
+                                      <div class="col-lg-3 col-md-4">{{fEval_unique.b5}}</div>
+                                    </div>
+                        
+                                    <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">6. Use and care of tablets and other devices</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.b6}}</div>
+                                    </div>
+
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">7. Communication skills with the research community, local administrations, and stakeholders</div>
+                                      <div class="col-lg-3 col-md-4">{{fEval_unique.b7}}</div>
+                                    </div>
+
+                                    <div class="row">
+                                      <div class="col-lg-9 col-md-8 label">Total</div>
+                                      <div class="col-lg-3 col-md-4">{{fEval_unique.total}}</div>
+                                    </div>
+                                  </div>
+                                  {% endif %}
+                                  {% endif %}
+                                  {% endfor %} 
+                                </div>
+                                {% endif %}
+                                {% endif %}
+                                {% endfor %}                                  
+
+
+
+                              </div>
+                            </div>
+                            <div class="modal-footer">
+                              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                              <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+                            </div>
+                          </div>
+                        </div>
+                      </div><!-- End Large Modal-->
+                      {% endif %}
+                      {% endfor %}
+                      
+                      </td>
+                    </tr>
+                    {% endfor %}
+                    {% for qual in all_qual %}
+                    <tr>
+                      <td></td>
+                      <td><button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#largeModal">
+                        {{qual.firstName}} {{qual.middleName}}
+                      </button></td>
+                      <td>{{qual.sex}}</td>
+                      <td>{{qual.language}}</td>
+                      <td>{{qual.qualification}}</td>
+                      <td>{{qual.position}}</td>
+                      <td>...</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <!-- End Table with stripped rows -->
+
+                 
+                <form method="post" action="/download_all">
+                  <button type="submit" class="btn btn-light">
+                      <i class="bi bi-download"> Download All</i>
+                  </button>
+                </form>
+  
+              </div>
+            </div>
+  
+          </div>
+
+          <div class="modal fade" id="largeModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Large Modal</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  Non omnis incidunt qui sed occaecati magni asperiores est mollitia. Soluta at et reprehenderit. Placeat autem numquam et fuga numquam. Tempora in facere consequatur sit dolor ipsum. Consequatur nemo amet incidunt est facilis. Dolorem neque recusandae quo sit molestias sint dignissimos.
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Large Modal-->
+        </div>
+      </section>
+    </main>
+  
+  
+  
+  
+  
+  
+  
+  </form>
+  {% endblock %}
+    

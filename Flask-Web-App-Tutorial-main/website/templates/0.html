@@ -1,0 +1,1124 @@
+    <!-- Take_000 -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar">
+          <div class="navbar-nav">
+            {% if user.is_authenticated %}
+            <a class="nav-item nav-link" id="home" href="/">Home</a>
+            <a class="nav-item nav-link" id="logout" href="/logout">Logout</a>
+            {% else %}
+            <a class="nav-item nav-link" id="login" href="/login">Login</a>
+            <a class="nav-item nav-link" id="signUp" href="/sign-up">Sign Up</a>
+            {% endif %}
+          </div>
+        </div>
+      </nav>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %} {% for category, message in messages %} {% if category ==
+        'error' %}
+        <div class="alert alert-danger alter-dismissable fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% else %}
+        <div class="alert alert-success alter-dismissable fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% endif %} {% endfor %} {% endif %} {% endwith %}
+
+        
+      <!-- Take_000_end -->
+
+      <!-- Take_001_start -->
+
+
+
+        
+    <div class="col-lg-8">
+        
+      <div class="card">
+        <div class="card-body">
+        </div>
+      </div>
+    </div>
+  
+  
+    {% for message in get_flashed_messages()%}
+    <div class="col-lg-8">
+      <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>{{ message }}</strong>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </div>
+    {%endfor%}
+  
+  
+    <div class="col-lg-8">
+      <h3 align="center">Sign Up</h3>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="Enter email"
+        />
+      </div>
+      <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="firstName"
+          name="firstName"
+          placeholder="Enter first name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="firstName">Last Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="last_name"
+          name="last_name"
+          placeholder="Enter first name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="password1">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password1"
+          name="password1"
+          placeholder="Enter password"
+        />
+      </div>
+      <div class="form-group">
+        <label for="password2">Password (Confirm)</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password2"
+          name="password2"
+          placeholder="Confirm password"
+        />
+      </div>
+      <div class="form-group">
+        <label for="password2">Credential Level</label>
+        <select class="form-select" name="credential_level" id="credential_level">
+          <option value="user" selected>User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      
+      <br />
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+
+      <!-- Take_001_end -->
+
+
+      <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+
+
+        <div class="row justify-content-center">
+          <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
+
+
+
+            {% extends "base.html" %} {% block title %}Login{% endblock %} {% block content
+              %}
+              <form method="POST">
+              
+                <div class="col-lg-8">
+                    
+                  <div class="card">
+                    <div class="card-body">
+                    </div>
+                  </div>
+                </div>
+              
+              
+                {% for message in get_flashed_messages()%}
+                <div class="col-lg-8">
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>{{ message }}</strong>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                </div>
+                {%endfor%}
+              
+                <div class="col-lg-8">
+              
+                  <h3 align="center">Login</h3>
+                  <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      name="email"
+                      placeholder="Enter email"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="password"
+                      name="password"
+                      placeholder="Enter password"
+                    />
+                  </div>
+                  <br />
+                  <button type="submit" name="login" id="login" class="btn btn-primary">Login</button>
+                </div>
+              </form>
+              {% endblock %}
+
+
+
+
+
+      <!-- Take_003_end -->
+      <div class="filter">
+        <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+          <li class="dropdown-header text-start">
+            <h6>Filter</h6>
+          </li>
+
+          <li><a class="dropdown-item" href="#">Today</a></li>
+          <li><a class="dropdown-item" href="#">This Month</a></li>
+          <li><a class="dropdown-item" href="#">This Year</a></li>
+        </ul>
+      </div>
+
+      <div class="card-body">
+        <h5 class="card-title">Recent Sales <span>| Today</span></h5>
+
+        <table class="table table-borderless datatable">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Product</th>
+              <th scope="col">Price</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="#">#2457</a></th>
+              <td>Brandon Jacob</td>
+              <td><a href="#" class="text-primary">At praesentium minu</a></td>
+              <td>$64</td>
+              <td><span class="badge bg-success">Approved</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">#2147</a></th>
+              <td>Bridie Kessler</td>
+              <td><a href="#" class="text-primary">Blanditiis dolor omnis similique</a></td>
+              <td>$47</td>
+              <td><span class="badge bg-warning">Pending</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">#2049</a></th>
+              <td>Ashleigh Langosh</td>
+              <td><a href="#" class="text-primary">At recusandae consectetur</a></td>
+              <td>$147</td>
+              <td><span class="badge bg-success">Approved</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">#2644</a></th>
+              <td>Angus Grady</td>
+              <td><a href="#" class="text-primar">Ut voluptatem id earum et</a></td>
+              <td>$67</td>
+              <td><span class="badge bg-danger">Rejected</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#">#2644</a></th>
+              <td>Raheem Lehner</td>
+              <td><a href="#" class="text-primary">Sunt similique distinctio</a></td>
+              <td>$165</td>
+              <td><span class="badge bg-success">Approved</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+
+
+                <!-- Website Traffic -->
+                <div class="card">
+                  <div class="filter">
+                    <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                      <li class="dropdown-header text-start">
+                        <h6>Filter</h6>
+                      </li>
+      
+                      <li><button class="dropdown-item" type="submit" id="increment">Enumerators</button></li>
+                      <li><button class="dropdown-item" type="submit" id="decrement">Supervisors</button></li>
+                      <li><button class="dropdown-item" type="submit" id="reset">Coordinators</button></li>
+                      <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+                      <script src="{{ url_for('static', filename='index.js') }}">
+                    </script>
+                    </ul>
+                  </div>
+      
+                  <!-- <p>Counter: <span id="counter">{{renums[0]}}</span></p> -->
+      
+                  <div class="card-body pb-0">
+                    <h5 class="card-title">Across Regions<span>| all</span></h5>
+      
+                    <div id="trafficChart" style="min-height: 500px;" class="echart"></div>
+      
+                    <script>
+      
+                      var len_rone_en = '{{renums[0]}}'
+                      var len_rtwo_en = '{{renums[1]}}'
+                      var len_rthree_en = '{{renums[2]}}'
+                      var len_rfour_en= '{{renums[3]}}'
+                      var len_rfive_en= '{{renums[4]}}'
+                      var len_rsix_en= '{{renums[5]}}'
+                      var len_rseven_en= '{{renums[6]}}'
+                      var len_reight_en= '{{renums[7]}}'
+                      var len_rnine_en= '{{renums[8]}}'
+                      var len_rten_en= '{{renums[9]}}'
+                      var len_releven_en= '{{renums[10]}}'
+                      var len_rtwelve_en= '{{renums[11]}}'
+                      
+                      var len_rone_sp = '{{rsupers[0]}}'
+                      var len_rtwo_sp = '{{rsupers[1]}}'
+                      var len_rthree_sp = '{{rsupers[2]}}'
+                      var len_rfour_sp = '{{rsupers[3]}}'
+                      var len_rfive_sp = '{{rsupers[4]}}'
+                      var len_rsix_sp= '{{rsupers[5]}}'
+                      var len_rseven_sp= '{{rsupers[6]}}'
+                      var len_reight_sp= '{{rsupers[7]}}'
+                      var len_rnine_sp= '{{rsupers[8]}}'
+                      var len_rten_sp= '{{rsupers[9]}}'
+                      var len_releven_sp= '{{rsupers[10]}}'
+                      var len_rtwelve_sp= '{{rsupers[11]}}'
+      
+                      var len_rone_cr = '{{rcoors[0]}}'
+                      var len_rtwo_cr = '{{rcoors[1]}}'
+                      var len_rthree_cr = '{{rcoors[2]}}'
+                      var len_rfour_cr = '{{rcoors[3]}}'
+                      var len_rfive_cr = '{{rcoors[4]}}'
+                      var len_rsix_cr= '{{rcoors[5]}}'
+                      var len_rseven_cr= '{{rcoors[6]}}'
+                      var len_reight_cr= '{{rcoors[7]}}'
+                      var len_rnine_cr= '{{rcoors[8]}}'
+                      var len_rten_cr= '{{rcoors[9]}}'
+                      var len_releven_cr= '{{lcoors[10]}}'
+                      var len_rtwelve_cr= '{{rcoors[11]}}'
+      
+                      var len_rone = '{{data[0]}}'
+                      var len_rtwo = '{{data[1]}}'
+                      var len_rthree = '{{data[2]}}'
+                      var len_rfour= '{{data[3]}}'
+                      var len_rfive= '{{data[4]}}'
+                      var len_rsix= '{{data[5]}}'
+                      var len_rseven= '{{data[6]}}'
+                      var len_reight= '{{data[7]}}'
+                      var len_rnine= '{{data[8]}}'
+                      var len_rten= '{{data[9]}}'
+                      var len_releven= '{{data[10]}}'
+                      var len_rtwelve= '{{data[11]}}'
+      
+      
+                      
+                      document.addEventListener("DOMContentLoaded", () => {
+                        echarts.init(document.querySelector("#trafficChart")).setOption({
+                          tooltip: {
+                            trigger: 'item'
+                          },
+                          legend: {
+                            top: '5%',
+                            left: 'center'
+                          },
+                          series: [{
+                            name: 'Access From',
+                            type: 'pie',
+                            radius: ['40%', '70%'],
+                            avoidLabelOverlap: false,
+                            label: {
+                              show: false,
+                              position: 'center'
+                            },
+                            emphasis: {
+                              label: {
+                                show: true,
+                                fontSize: '18',
+                                fontWeight: 'bold'
+                              }
+                            },
+                            labelLine: {
+                              show: false
+                            },
+                            data: [{
+                                value: len_rone,
+                                name: 'Addis Ababa'
+                              },
+                              {
+                                value: len_rtwo,
+                                name: 'Afar'
+                              },
+                              {
+                                value: len_rthree,
+                                name: 'Amhara'
+                              },
+                              {
+                                value: len_rfour,
+                                name: 'Benishangul-Gumuz'
+                              },
+                              {
+                                value: len_rfive,
+                                name: 'Dire Dawa'
+                              },
+                              {
+                                value: len_rsix,
+                                name: 'Gambella'
+                              },
+                              {
+                                value: len_rseven,
+                                name: 'Harari'
+                              },
+                              {
+                                value: len_reight,
+                                name: 'Oromia'
+                              },
+                              {
+                                value: len_rnine,
+                                name: 'Sidama'
+                              },
+                              {
+                                value: len_rten,
+                                name: 'SNNPR'
+                              },
+                              {
+                                value: len_releven,
+                                name: 'Somali'
+                              },
+                              {
+                                value: len_rtwelve,
+                                name: 'Tigray'
+                              }
+                            ]
+                          }]
+                        });
+                      });
+                    </script>
+      
+                  </div>
+                </div><!-- End Website Traffic -->
+
+
+
+
+
+                {% if df_proj['enumerators'].str.contains(df_out.at[i, 'gps_id'].str).any()%}
+                {% for l in range(df_proj | length) %} 
+                {% if df_proj['enumerators'].str.contains(df_out.at[i, 'gps_id'].str).iloc[l]%}
+                {{df_proj.at[l, 'project_name']}}
+                <br>
+                {% endif %}
+                {% endfor %}
+                {% else %}
+                  <h6>..</h6>
+                {% endif %}
+
+
+
+                <table class="table datatable">
+                  <thead>
+                    <tr>
+                      <th>
+                        <b>#</b>
+                      </th>
+                      <th>Name</th>
+                      <th>Gender</th>
+                      <th>Languages </th>
+                      <th>Region</th>
+                      <th>Qualification</th>
+                      <th>Projects</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tbody>
+                    {% for i in range(df_out | length) %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td><button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#largeModal">
+                        {{df_out.at[i, 'firstName']}} {{df_out.at[i, 'firstName']}}
+                      </button></td>
+                      <td>{{df_out.at[i, 'sex']}}</td>
+                      <td>{{df_out.at[i, 'language']}}</td>
+                      <td>{{df_out.at[i, 'region']}}</td>
+                      <td>{{df_out.at[i, 'qualification']}}</td>
+                      <td>
+                        {{df_out.at[i, 'years_experience']}}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+
+
+                {% for i in range(df_out | length) %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>
+                    <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#largeModal">
+                      {{ df_out.at[i, 'firstName'] }} {{ df_out.at[i, 'lastName'] }}
+                    </button>
+                  </td>
+                  <td>{{ df_out.at[i, 'sex'] }}</td>
+                  <td>{{ df_out.at[i, 'language'] }}</td>
+                  <td>{{ df_out.at[i, 'region'] }}</td>
+                  <td>{{ df_out.at[i, 'qualification'] }}</td>
+                  <td>{{ df_out.at[i, 'years_experience'] }}</td>
+                </tr>
+                {% endfor %}
+
+
+
+
+
+
+
+
+
+
+
+
+                ---------------------------------------------------------------------------------------------------------
+                {% extends "base.html" %} {% block title %}Enumerators{% endblock %} {% block content
+                  %}
+                  <!-- <h1 align="center">OKAYYYYYYYYY</h1> -->
+                  
+                  <form method="POST">
+                  
+                      
+                      <!-- ======= Sidebar ======= -->
+                      <aside id="sidebar" class="sidebar">
+                
+                        <ul class="sidebar-nav" id="sidebar-nav">
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" href="{{url_for('views.home')}}">
+                              <i class="bi bi-grid"></i>
+                              <span>Dashboard</span>
+                            </a>
+                          </li><!-- End Dashboard Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+                              <i class="bi bi-menu-button-wide"></i><span>Field Team</span><i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul id="components-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+                              <li>
+                                <a href="{{url_for('views.enumerators')}}" class="active">
+                                  <i class="bi bi-circle"></i><span>Enumerators</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="{{url_for('views.supervisors')}}">
+                                  <i class="bi bi-circle"></i><span>Supervisors</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="{{url_for('views.coordinators')}}" class="action">
+                                  <i class="bi bi-circle"></i><span>Coordinators</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </li><!-- End Components Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" data-bs-target="#forms-nav" data-bs-toggle="collapse" href="#">
+                              <i class="bi bi-journal-text"></i><span>Projects</span><i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul id="forms-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+                              <li>
+                                <a href="{{url_for('views.capi_projects')}}">
+                                  <i class="bi bi-circle"></i><span>Capi Projects</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="{{url_for('views.cati_projects')}}">
+                                  <i class="bi bi-circle"></i><span>Cati Projects</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="{{url_for('views.capi_evaluations')}}">
+                                  <i class="bi bi-circle"></i><span>Capi Evaluations</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="{{url_for('views.cati_evaluations')}}">
+                                  <i class="bi bi-circle"></i><span>Cati Evaluations</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </li><!-- End Forms Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse" href="#">
+                              <i class="bi bi-layout-text-window-reverse"></i><span>Applications</span><i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+                              <li>
+                                <a href="#">
+                                  <i class="bi bi-circle"></i><span>Enumerators Application</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="#">
+                                  <i class="bi bi-circle"></i><span>Supervisors Application</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="#">
+                                  <i class="bi bi-circle"></i><span>Coordinators Application</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </li><!-- End Tables Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+                              <i class="bi bi-bar-chart"></i><span>Create Profiles</span><i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+                              <li>
+                                <a href="#">
+                                  <i class="bi bi-circle"></i><span>Create Supervisors Profile</span>
+                                </a>
+                              </li>
+                              <li>
+                                <a href="#">
+                                  <i class="bi bi-circle"></i><span>Create Coordinators Profile</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </li><!-- End Charts Nav -->
+                
+                          <li class="nav-heading">Pages</li>
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" href="{{url_for('views.users_profile')}}">
+                              <i class="bi bi-person"></i>
+                              <span>Profile</span>
+                            </a>
+                          </li><!-- End Profile Page Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" href="#">
+                              <i class="bi bi-question-circle"></i>
+                              <span>Help</span>
+                            </a>
+                          </li><!-- End F.A.Q Page Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" href="#">
+                              <i class="bi bi-envelope"></i>
+                              <span>Contact</span>
+                            </a>
+                          </li><!-- End Contact Page Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" href="{{url_for('views.register')}}">
+                              <i class="bi bi-card-list"></i>
+                              <span>Register</span>
+                            </a>
+                          </li><!-- End Register Page Nav -->
+                
+                          <li class="nav-item">
+                            <a class="nav-link collapsed" id="login" href="/login">
+                              <i class="bi bi-box-arrow-in-right"></i>
+                              <span>Login</span>
+                            </a>
+                          </li><!-- End Login Page Nav -->
+                
+                        </ul>
+                
+                      </aside><!-- End Sidebar-->
+                  
+                  
+                    <main id="main" class="main">
+                  
+                      <div class="pagetitle">
+                        <h1>Enumerators</h1>
+                        <nav>
+                          <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active">Field Team</li>
+                            <li class="breadcrumb-item active">Enumerators</li>
+                          </ol>
+                        </nav>
+                      </div><!-- End Page Title -->
+                  
+                  
+                      <section class="section">
+                        <div class="row">
+                          <div class="col-lg-12">
+                  
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">Enumerators</h5>
+                                <p>List of enumerators.</p>
+                  
+                                <!-- Table with stripped rows -->
+                                <table class="table datatable">
+                                  <thead>
+                                    <tr>
+                                      <th><b>#</b></th>
+                                      <th>Name</th>
+                                      <th>Gender</th>
+                                      <th>Languages</th>
+                                      <th>Region</th>
+                                      <th>Qualification</th>
+                                      <th>Projects</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {% for i in range(len_df) %}
+                                    <tr>
+                                      <td>{{ loop.index }}</td>
+                                      <td><button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target=#{{df_id[i,0]}}>
+                                        {{df_out.iloc[i]['firstName']}} {{df_out.iloc[i]['lastName']}}
+                                      </button></td>
+                                      <td>{{df_out.iloc[i]['sex']}}</td>
+                                      <td>{{df_out.iloc[i]['language']}}</td>
+                                      <td>{{df_out.iloc[i]['region']}}</td>
+                                      <td>{{df_out.iloc[i]['qualification']}}</td>
+                                      <td>
+                                        {% if df_proj['enumerators'].str.contains(df_out.iloc[i]['gps_id']).any()%}
+                                        {% for l in range(df_proj | length) %} 
+                                        {% if df_proj['enumerators'].str.contains(df_out.iloc[i]['gps_id']).iloc[l]%}
+                                        
+                                        <button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target=#{{df_pid[l,0]}}>
+                                          {{df_proj.at[l, 'project_name']}}
+                                        </button>
+                                        <br>
+                                        <div class="modal fade" id={{df_pid[l,0]}} tabindex="-1">
+                                          <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                              <div class="modal-header">
+                                                <h5 class="modal-title">{{df_out.iloc[i]['firstName']}} {{df_out.iloc[i]['lastName']}}</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                              </div>
+                                              <div class="modal-body">
+                                                
+                                                <div class="tab-pane fade show active profile-overview" id="profile-overview">
+                                                  <h5 class="card-title">{{df_proj.at[l, 'project_name']}} Evaluation here</h5>
+                                                  <p class="small fst-italic">Overview . . . </p>
+                
+                                                  {% for r in range(df_eval | length) %} 
+                                                  {% if df_eval.iloc[r]['enum_id']== df_out.iloc[i]['gps_id'] %}
+                
+                                        
+                                                  <div class="row">
+                                                    <div class="col tab-pane fade show active profile-overview">
+                                                      <h5 class="card-title">Training Evaluation</h5>
+                                    
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label ">1. Punctuality, attendance,….etc.</div>
+                                                        <div class="col-lg-3 col-md-4"> {{df_eval.iloc[r]['a1']}} </div>
+                                                      </div>
+                                                      
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">2. Active participation</div>
+                                                        <div class="col-lg-3 col-md-4"> {{df_eval.iloc[r]['a2']}} </div>
+                                                      </div>
+                                    
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">3. Correctly answers questions when asked, (Survey's objective & contents of the questionnaire)</div>
+                                                        <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['a3']}}</div>
+                                                      </div>
+                                    
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">4. Familiar with tablet</div>
+                                                        <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['a4']}}</div>
+                                                      </div>
+                
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">5. Familiar with (ODK, CSPro..Etc.)</div>
+                                                        <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['a5']}}</div>
+                                                      </div>
+                
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">Total</div>
+                                                        <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['total]}}</div>
+                                                      </div>
+                                
+                                                    </div>
+                                                      
+                                                    <div class="col tab-pane fade show active profile-overview">
+                                                      <h5 class="card-title">Field Evaluation</h5>
+                                    
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label ">1. Commitment to meet deadline and working under hardships</div>
+                                                        <div class="col-lg-3 col-md-4"> ... </div>
+                                                      </div>
+                                                      
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">2. Contribution to a good team spirit</div>
+                                                        <div class="col-lg-3 col-md-4">...</div>
+                                                      </div>
+                                    
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">3. Quality of work (Providing high-quality work on assigned tasks)</div>
+                                                        <div class="col-lg-3 col-md-4">...</div>
+                                                      </div>
+                                    
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">4. Openness for criticism and a commitment to timely improvements</div>
+                                                        <div class="col-lg-3 col-md-4">Ethiopia</div>
+                                                      </div>
+                                    
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">5. Address data quality issues on time</div>
+                                                        <div class="col-lg-3 col-md-4">...</div>
+                                                      </div>
+                                          
+                                                      <div class="row">
+                                                          <div class="col-lg-9 col-md-8 label">6. Use and care of tablets and other devices</div>
+                                                          <div class="col-lg-3 col-md-4">...</div>
+                                                      </div>
+                
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">7. Communication skills with the research community, local administrations, and stakeholders</div>
+                                                        <div class="col-lg-3 col-md-4">...</div>
+                                                      </div>
+                
+                                                      <div class="row">
+                                                        <div class="col-lg-9 col-md-8 label">Total</div>
+                                                        <div class="col-lg-3 col-md-4">...</div>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                  {% endif %}
+                                                  {% endfor %}
+                                                </div>
+                                              </div>
+                                              <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div><!-- End Large Modal-->
+                                        {% endif %}
+                                        {% endfor %}
+                                        {% else %}
+                                          <h6>..</h6>
+                                        {% endif %}
+                                      </td>
+                                    </tr>
+                                    <div class="modal fade" id={{df_id[i,0]}} tabindex="-1">
+                                      <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                          <div class="modal-header">
+                                            <h5 class="modal-title">{{df_out.iloc[i]['firstName']}} {{df_out.iloc[i]['lastName']}}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                          </div>
+                                          <div class="modal-body">
+                                            Non omnis incidunt qui sed occaecati magni asperiores est mollitia. Soluta at et reprehenderit. Placeat autem numquam et fuga numquam. Tempora in facere consequatur sit dolor ipsum. Consequatur nemo amet incidunt est facilis. Dolorem neque recusandae quo sit molestias sint dignissimos.
+                                          </div>
+                                          <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div><!-- End Large Modal-->
+                                    {% endfor %}
+                                  </tbody>
+                                </table>
+                
+                                
+                                <button type="button" class="btn btn-outline-secondary"><i class="bi bi-arrow-down-square-fill"> Download List</i></button>
+                                
+                                <!-- End Table with stripped rows -->
+                  
+                              </div>
+                            </div>
+                
+                            
+                  
+                          </div>
+                        </div>
+                      </section>
+                    </main>
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  </form>
+                  {% endblock %}
+  --------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  {% if df_proj['enumerators'].str.contains(df_out.iloc[i]['gps_id']).any()%}
+  {% for l in range(df_proj | length) %} 
+  {% if df_proj['enumerators'].str.contains(df_out.iloc[i]['gps_id']).iloc[l]%}
+  
+  <button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target=#{{df_pid[l,0]}}>
+    {{df_proj.at[l, 'project_name']}}
+  </button>
+  <br>
+  <div class="modal fade" id={{out.gps_id}} tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">{{df_out.iloc[i]['firstName']}} {{df_out.iloc[i]['lastName']}}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          
+          <div class="tab-pane fade show active profile-overview" id="profile-overview">
+            <h5 class="card-title">{{df_proj.at[l, 'project_name']}} Evaluation here</h5>
+            <p class="small fst-italic">Overview . . . </p>
+
+            {% for r in range(df_eval | length) %} 
+            {% if df_eval.iloc[r]['enum_id']== df_out.iloc[i]['gps_id'] %}
+
+  
+            <div class="row">
+              <div class="col tab-pane fade show active profile-overview">
+                <h5 class="card-title">Training Evaluation</h5>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label ">1. Punctuality, attendance,….etc.</div>
+                  <div class="col-lg-3 col-md-4"> {{df_eval.iloc[r]['a1']}} </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">2. Active participation</div>
+                  <div class="col-lg-3 col-md-4"> {{df_eval.iloc[r]['a2']}} </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">3. Correctly answers questions when asked, (Survey's objective & contents of the questionnaire)</div>
+                  <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['a3']}}</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">4. Familiar with tablet</div>
+                  <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['a4']}}</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">5. Familiar with (ODK, CSPro..Etc.)</div>
+                  <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['a5']}}</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">Total</div>
+                  <div class="col-lg-3 col-md-4">{{df_eval.iloc[r]['total]}}</div>
+                </div>
+
+              </div>
+                
+              <div class="col tab-pane fade show active profile-overview">
+                <h5 class="card-title">Field Evaluation</h5>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label ">1. Commitment to meet deadline and working under hardships</div>
+                  <div class="col-lg-3 col-md-4"> ... </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">2. Contribution to a good team spirit</div>
+                  <div class="col-lg-3 col-md-4">...</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">3. Quality of work (Providing high-quality work on assigned tasks)</div>
+                  <div class="col-lg-3 col-md-4">...</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">4. Openness for criticism and a commitment to timely improvements</div>
+                  <div class="col-lg-3 col-md-4">Ethiopia</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">5. Address data quality issues on time</div>
+                  <div class="col-lg-3 col-md-4">...</div>
+                </div>
+    
+                <div class="row">
+                    <div class="col-lg-9 col-md-8 label">6. Use and care of tablets and other devices</div>
+                    <div class="col-lg-3 col-md-4">...</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">7. Communication skills with the research community, local administrations, and stakeholders</div>
+                  <div class="col-lg-3 col-md-4">...</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-9 col-md-8 label">Total</div>
+                  <div class="col-lg-3 col-md-4">...</div>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+        </div>
+      </div>
+    </div>
+  </div><!-- End Large Modal-->
+  {% endif %}
+  {% endfor %}
+  {% else %}
+    <h6>..</h6>
+  {% endif %}
+
+
+  
+
+  {% for projects in projects %} 
+  {% if out.gps_id in projects.enumerators %}
+
+  {% set found = false %}
+  {% for tEval_unique in tEval_unique %}
+      {% if out.gps_id in tEval_unique.enum_id %}
+          {% set found = true %}
+      {% endif %}
+  {% endfor %}
+
+  {% if found %}
+  <h6>{{ out.gps_id }} </h6>
+
+
+  
+  {% else %}
+  <h6>This projects evaluation is not filled for this enumerator. </h6>
+  {% endif %}
+
+
+
+  {% if loop.index == 1 %}
+  <div id={{project.project_id}} class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>Description.</strong> {{project.description}}
+    </div>
+  </div>
+  {% else %}
+  <div id={{project.project_id}} class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>Description.</strong> {{project.description}}
+    </div>
+  </div>
+  {% endif %}
+
+
+
+  <div class="card">
+    <div class="card-body">
+        <h5 class="card-title">TinyMCE Editor</h5>
+
+        <!-- TinyMCE Editor -->
+        <textarea class="tinymce-editor">
+        <p>Hello World!</p>
+        <p>This is TinyMCE <strong>full</strong> editor</p>
+        </textarea><!-- End TinyMCE Editor -->
+
+    </div>
+  </div>
+
+
+
+
+
+  <section class="section">
+    <div class="row">
+    <div class="col-lg-12">
+
+        <div class="card">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Enumerators</h5>
+                    <p>List of enumerators.</p>
+    
+                    <!-- Table with stripped rows -->
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                            <th><b>#</b></th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Languages</th>
+                            <th>Region</th>
+                            <th>Qualification</th>
+                            <th>Projects</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for enum in enums %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{enum.firstName}} {{enum.middleName}} {{enum.lastName}}</td>
+                            <td>{{enum.sex}}</td>
+                            <td>{{enum.language}}</td>
+                            <td>{{enum.region}}</td>
+                            <td>{{enum.qualification}}</td>
+                            <td>....</td>
+
+                        </tr>
+                        {%endfor%}
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>

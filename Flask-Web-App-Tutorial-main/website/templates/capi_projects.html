@@ -1,0 +1,433 @@
+{% extends "base.html" %} {% block title %}Cati Projects{% endblock %} {% block content
+    %}
+  
+    
+    <form method="POST">
+    
+      <!-- ======= Sidebar ======= -->
+      <aside id="sidebar" class="sidebar">
+  
+        <ul class="sidebar-nav" id="sidebar-nav">
+  
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.home')}}">
+              <i class="bi bi-grid"></i>
+              <span>Dashboard</span>
+            </a>
+          </li><!-- End Dashboard Nav -->
+          
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-menu-button-wide"></i><span>Field Team</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="components-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.enumerators')}}">
+                  <i class="bi bi-circle"></i><span>Enumerators</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.supervisors')}}">
+                  <i class="bi bi-circle"></i><span>Supervisors</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.coordinators')}}">
+                  <i class="bi bi-circle"></i><span>Coordinators</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Components Nav -->
+  
+          <li class="nav-item">
+            <a class="nav-link" data-bs-target="#forms-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-journal-text"></i><span>Projects</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="forms-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.capi_projects')}}" class="active">
+                  <i class="bi bi-circle"></i><span>Capi Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.cati_projects')}}">
+                  <i class="bi bi-circle"></i><span>Cati Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.capi_evaluations')}}">
+                  <i class="bi bi-circle"></i><span>Capi Evaluations</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.cati_evaluations')}}">
+                  <i class="bi bi-circle"></i><span>Cati Evaluations</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Forms Nav -->
+  
+          <!-- <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-layout-text-window-reverse"></i><span>Applications</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.create_profile')}}">
+                  <i class="bi bi-circle"></i><span>Enumerators Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Supervisors Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Coordinators Application</span>
+                </a>
+              </li>
+            </ul>
+          </li> -->
+          <!-- End Tables Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-bar-chart"></i><span>Onging Project</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.create_project')}}">
+                  <i class="bi bi-circle"></i><span>Create Project</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.create_profile')}}">
+                  <i class="bi bi-circle"></i><span>Create Profile</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Follow Up</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Charts Nav -->
+  
+          <li class="nav-heading">Pages</li>
+  
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.users_profile')}}">
+              <i class="bi bi-person"></i>
+              <span>Profile</span>
+            </a>
+          </li><!-- End Profile Page Nav -->
+  
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-question-circle"></i>
+              <span>Help</span>
+            </a>
+          </li><!-- End F.A.Q Page Nav -->
+  
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-envelope"></i>
+              <span>Contact</span>
+            </a>
+          </li><!-- End Contact Page Nav -->
+  
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.register')}}">
+              <i class="bi bi-card-list"></i>
+              <span>Register</span>
+            </a>
+          </li><!-- End Register Page Nav -->
+  
+          <li class="nav-item">
+            <a class="nav-link collapsed" id="login" href="/login">
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Login</span>
+            </a>
+          </li><!-- End Login Page Nav -->
+  
+        </ul>
+  
+      </aside><!-- End Sidebar-->
+    
+    
+      <main id="main" class="main">
+    
+        <div class="pagetitle">
+          <h1>Capi Projects</h1>
+          <nav>
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="{{url_for('views.home')}}">Home</a></li>
+              <li class="breadcrumb-item active">Projects</li>
+              <li class="breadcrumb-item active">Cati Projects</li>
+            </ol>
+          </nav>
+        </div><!-- End Page Title -->
+    
+    
+        <section class="section">
+            <div class="row">
+                <div class="col-lg-6">
+
+                    <div class="card">
+                      <div class="card-body">
+                        <h5 class="card-title">Recent Projects</h5>
+                        
+                        {% for project in capi_project %}
+                        <!-- Default Accordion -->
+                        <div class="accordion" id="accordionExample">
+                          <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne"> 
+                              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target=#{{project.project_id}} aria-expanded="true" aria-controls={{project.project_id}}>
+                                {{project.project_name}}
+                              </button>
+                            </h2>
+                            {% if loop.index == 1 %}
+                            <div id={{project.project_id}} class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                              <div class="accordion-body">
+                                <strong>Description:</strong> {{project.description}}
+                                <br>
+                                <br>
+                                <strong>Duration:</strong> {{project.start_date}} - {{project.end_date}}
+                                <br>
+                                <strong>Status:</strong> {{project.project_status}}
+                                <br>
+                                <strong>Teams:</strong> <button type="button" class="btn btn-light">see details</button>
+                              </div>
+                            </div>
+                            {% else %}
+                            <div id={{project.project_id}} class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                              <div class="accordion-body">
+                                <strong>Description:</strong> {{project.description}}
+                                <br>
+                                <br>
+                                <strong>Duration:</strong> {{project.start_date}} - {{project.end_date}}
+                                <br>
+                                <strong>Status:</strong> {{project.project_status}}
+                                <br>
+                                <strong>Teams:</strong> <button type="button" class="btn btn-light">see details</button>
+                              </div>
+                            </div>
+                            {% endif %}
+
+                            
+                            
+                          </div>
+                          
+                        </div><!-- End Default Accordion Example -->
+                        {% endfor %}
+                      </div>
+                    </div>
+          
+                </div>
+      
+                <div class="col-lg-6">
+      
+                  <div class="card">
+                    <div class="card-body">
+                      <h5 class="card-title">Teams with Evaluation</h5>
+                      
+                      {% for project in capi_project %}
+                      <!-- Default Accordion -->
+                      <div class="accordion" id="accordionExample_tow">
+                        <div class="accordion-item">
+                          <h2 class="accordion-header" id="headingOne"> 
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target=#{{project.project_id}} aria-expanded="true" aria-controls={{project.project_id}}>
+                              {{project.project_name}}
+                            </button>
+                          </h2>
+                          {% if loop.index == 1 %}
+                          <div id={{project.project_id}} class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample_tow">
+                            <div class="accordion-body">  
+                                <strong>Teams in:</strong> {{project.project_name}}
+  
+                                {% for team in team_unique %}
+                                {% if team.project_id == project.project_id %}
+                                <!-- Default Accordion -->
+                                <div class="accordion" id="accordionExample_team">
+                                  <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne"> 
+                                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target=#{{team.project_id}}{{team.supervisor_id}} aria-expanded="true" aria-controls={{project.project_id}}>
+                                        {{team.supervisor_name}}
+                                      </button>
+                                    </h2>
+                                    
+                                    <div id={{team.project_id}}{{team.supervisor_id}} class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample_team">
+                                      <div class="accordion-body">
+                                        <strong>Description:</strong>...
+                                        <h5 class="card-title">Table with stripped rows</h5>
+  
+                                        <!-- Table with stripped rows -->
+                                        <table class="table table-striped">
+                                          <thead>
+                                            <tr>
+                                              <th scope="col">#</th>
+                                              <th scope="col">Name</th>
+                                              <th scope="col">Training Evaluation</th>
+                                              <th scope="col">Field Evaluation</th>
+                                              <th scope="col">Comments</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            {% for teval in tEval_unique %} 
+                                            {% if teval.project_id == project.project_id and teval.super_id == team.supervisor_id %}
+                                            <tr>
+                                              <th scope="row">..</th>
+                                              <td>{{teval.enum_name}} </td>
+                                              <td>{{teval.total}}</td>
+                                              <td>
+                                                {% for feval in fEval_unique %}
+                                                {% if feval.project_id == project.project_id and feval.super_id == team.supervisor_id %}
+                                                {% if feval.enum_id == teval.enum_id %}
+                                                
+                                                {{feval.total}}
+
+                                                {% endif %}
+                                                {% endif %}
+                                                {% endfor %}
+                                              </td>
+                                              <td>
+                                                {% for feval in fEval_unique %}
+                                                {% if feval.project_id == project.project_id and feval.super_id == team.supervisor_id %}
+                                                {% if feval.enum_id == teval.enum_id %}
+                                                
+                                                
+
+                                                {% endif %}
+                                                {% endif %}
+                                                {% endfor %}
+                                              </td>
+                                            </tr>
+                                            {% endif %}
+                                            {% endfor %}
+                                          </tbody>
+                                        </table>
+                                        <!-- End Table with stripped rows -->
+  
+                                      </div>
+                                    </div>
+                                   
+          
+                                  </div>
+                                  
+                                </div><!-- End Default Accordion Example -->
+                                {% endif %}
+                                {% endfor %}
+
+                                <br>
+                                <button type="submit" class="btn btn-light" name="download_team_eval" id="download_team_eval" value="{{project.project_name}}"><i class="bi bi-download"> Download</i></button>
+                            </div>
+                          </div>
+                          {% else %}
+                          <div id={{project.project_id}} class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample_tow">
+                            <div class="accordion-body">
+                              <strong>Teams in:</strong> {{project.project_name}}
+
+                              {% for team in team_unique %}
+                              {% if team.project_id == project.project_id %}
+                              <!-- Default Accordion -->
+                              <div class="accordion" id="accordionExample_team">
+                                <div class="accordion-item">
+                                  <h2 class="accordion-header" id="headingOne"> 
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target=#{{team.project_id}}{{team.supervisor_id}} aria-expanded="true" aria-controls={{project.project_id}}>
+                                      {{team.supervisor_name}}
+                                    </button>
+                                  </h2>
+                                 
+                                  <div id={{team.project_id}}{{team.supervisor_id}} class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample_team">
+                                    <div class="accordion-body">
+                                      <strong>Description:</strong>...
+                                      <h5 class="card-title">Table with stripped rows</h5>
+
+                                      <!-- Table with stripped rows -->
+                                      <table class="table table-striped">
+                                        <thead>
+                                          <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Name</th>
+                                            <th scope="col">Training Evaluation</th>
+                                            <th scope="col">Field Evaluation</th>
+                                            <th scope="col">Comments</th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {% for teval in tEval_unique %}
+                                          {% if teval.project_id == project.project_id and teval.super_id == team.supervisor_id %}
+                                          <tr>
+                                            <th scope="row">..</th>
+                                            <td>{{teval.enum_name}} </td>
+                                            <td>{{teval.total}}</td>
+                                            <td>
+                                                {% for feval in fEval_unique %}
+                                                {% if feval.project_id == project.project_id and feval.super_id == team.supervisor_id %}
+                                                {% if feval.enum_id == teval.enum_id %}
+                                                
+                                                {{feval.total}}
+
+                                                {% endif %}
+                                                {% endif %}
+                                                {% endfor %}
+                                            </td>
+                                            <td>
+                                                {% for feval in fEval_unique %}
+                                                {% if feval.project_id == project.project_id and feval.super_id == team.supervisor_id %}
+                                                {% if feval.enum_id == teval.enum_id %}
+                                                
+                                                
+
+                                                {% endif %}
+                                                {% endif %}
+                                                {% endfor %}
+                                            </td>
+                                          </tr>
+                                          {% endif %}
+                                          {% endfor %}
+                                        </tbody>
+                                      </table>
+                                      <!-- End Table with stripped rows -->
+
+                                    </div>
+                                  </div>
+                                  
+        
+                                </div>
+                                
+                              </div><!-- End Default Accordion Example -->
+                              {% endif %}
+                              {% endfor %}
+                              <br>
+                                <button type="submit" class="btn btn-light" name="download_team_eval" id="download_team_eval" value="{{project.project_id}}"><i class="bi bi-download"> Download</i></button>
+                            </div>
+                          </div>
+                          {% endif %}
+                        </div>
+                        
+                      </div><!-- End Default Accordion Example -->
+                      
+                      {% endfor %}
+
+                      <br>
+                    <button type="submit" class="btn btn-light"><i class="bi bi-download" name="download_all" id="download_all"> Download All</i></button>
+                    </div>
+                  </div>
+      
+                </div>
+            </div>
+        </section>
+
+      </main>
+    
+    
+    
+    
+    
+    
+    
+    </form>
+    {% endblock %}
+    

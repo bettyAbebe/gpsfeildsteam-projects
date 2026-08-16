@@ -1,0 +1,371 @@
+{% extends "base.html" %} {% block title %}Enumerators{% endblock %} {% block content
+  %}
+  <!-- <h1 align="center">OKAYYYYYYYYY</h1> -->
+  
+  <form method="POST">
+  
+      
+      <!-- ======= Sidebar ======= -->
+      <aside id="sidebar" class="sidebar">
+
+        <ul class="sidebar-nav" id="sidebar-nav">
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.home')}}">
+              <i class="bi bi-grid"></i>
+              <span>Dashboard</span>
+            </a>
+          </li><!-- End Dashboard Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-menu-button-wide"></i><span>Field Team</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="components-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.enumerators')}}" class="active">
+                  <i class="bi bi-circle"></i><span>Enumerators</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.supervisors')}}">
+                  <i class="bi bi-circle"></i><span>Supervisors</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.coordinators')}}" class="action">
+                  <i class="bi bi-circle"></i><span>Coordinators</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Components Nav -->
+
+          <!-- <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-layout-text-window-reverse"></i><span>Applications</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.create_profile')}}">
+                  <i class="bi bi-circle"></i><span>Enumerators Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Supervisors Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Coordinators Application</span>
+                </a>
+              </li>
+            </ul>
+          </li> -->
+          <!-- End Tables Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-bar-chart"></i><span>Onging Project</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Create Project</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.create_profile')}}">
+                  <i class="bi bi-circle"></i><span>Create Profile</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Follow Up</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Charts Nav -->
+
+          <li class="nav-heading">Pages</li>
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.users_profile')}}">
+              <i class="bi bi-person"></i>
+              <span>Profile</span>
+            </a>
+          </li><!-- End Profile Page Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-question-circle"></i>
+              <span>Help</span>
+            </a>
+          </li><!-- End F.A.Q Page Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-envelope"></i>
+              <span>Contact</span>
+            </a>
+          </li><!-- End Contact Page Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.register')}}">
+              <i class="bi bi-card-list"></i>
+              <span>Register</span>
+            </a>
+          </li><!-- End Register Page Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" id="login" href="/login">
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Login</span>
+            </a>
+          </li><!-- End Login Page Nav -->
+
+        </ul>
+
+      </aside><!-- End Sidebar-->
+  
+  
+    <main id="main" class="main">
+  
+      <div class="pagetitle">
+        <h1>Enumerators</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active">Field Team</li>
+            <li class="breadcrumb-item active">Enumerators</li>
+          </ol>
+        </nav>
+      </div><!-- End Page Title -->
+  
+  
+      <section class="section">
+        <div class="row">
+          <div class="col-lg-12">
+  
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Enumerators</h5>
+                <p>List of enumerators.</p>
+  
+                <!-- Table with stripped rows -->
+                <table class="table datatable">
+                  <thead>
+                    <tr>
+                      <th><b>#</b></th>
+                      <th>Name</th>
+                      <th>Gender</th>
+                      <th>Languages</th>
+                      <th>Region</th>
+                      <th>Qualification</th>
+                      <th>Projects</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for out in out %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td><button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target=#{{out.gps_id}}>
+                        {{out.firstName}} {{out.middleName}}
+                      </button></td>
+                      <td>{{out.sex}}</td>
+                      <td>{{out.language}}</td>
+                      <td>{{out.region}}</td>
+                      <td>{{out.qualification}}</td>
+                      <td>
+
+                        {% for projects in projects %} 
+                        {% if "'"+ out.gps_id|string +"'" in projects.enumerators %}
+
+                        <button type="button" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target=#{{projects.project_id}}{{out.gps_id}}>
+                          {{projects.project_name}}
+                        </button>
+
+                        <br>
+                        <div class="modal fade" id={{projects.project_id}}{{out.gps_id}} tabindex="-1">
+                          <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h5 class="modal-title">{{out.gps_id}} {{out.firstName}} {{out.middleName}} {{out.lastName}}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body">
+                                
+                                <div class="tab-pane fade show active profile-overview" id="profile-overview">
+                                  <h5 class="card-title">{{projects.project_name}} Evaluation here</h5>
+                                  <p class="small fst-italic">Overview . . . </p>
+
+
+
+                                  {% for tEval_unique in tEval_unique %} 
+                                  {% if tEval_unique.project_id == projects.project_id %}
+                                  {% if tEval_unique.enum_id == out.gps_id %}
+
+                        
+                                  <div class="row">
+                                    <div class="col tab-pane fade show active profile-overview">
+                                      <h5 class="card-title">Training Evaluation</h5>
+                    
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label ">1. Punctuality, attendance,….etc.</div>
+                                        <div class="col-lg-3 col-md-4"> {{tEval_unique.a1}} </div>
+                                      </div>
+                                      
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">2. Active participation</div>
+                                        <div class="col-lg-3 col-md-4"> {{tEval_unique.a2}} </div>
+                                      </div>
+                    
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">3. Correctly answers questions when asked, (Survey's objective & contents of the questionnaire)</div>
+                                        <div class="col-lg-3 col-md-4">{{tEval_unique.a3}}</div>
+                                      </div>
+                    
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">4. Familiar with tablet</div>
+                                        <div class="col-lg-3 col-md-4">{{tEval_unique.a4}}</div>
+                                      </div>
+
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">5. Familiar with (ODK, CSPro..Etc.)</div>
+                                        <div class="col-lg-3 col-md-4">{{tEval_unique.a5}}</div>
+                                      </div>
+
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">Total</div>
+                                        <div class="col-lg-3 col-md-4">{{tEval_unique.total}}</div>
+                                      </div>
+                
+                                    </div>
+                                    
+                                    {% for fEval_unique in fEval_unique %} 
+                                    {% if fEval_unique.project_id == projects.project_id %}
+                                    {% if fEval_unique.enum_id == out.gps_id %}
+                                    <div class="col tab-pane fade show active profile-overview">
+                                      <h5 class="card-title">Field Evaluation</h5>
+                    
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label ">1. Commitment to meet deadline and working under hardships</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.b1}}</div>
+                                      </div>
+                                      
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">2. Contribution to a good team spirit</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.b2}}</div>
+                                      </div>
+                    
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">3. Quality of work (Providing high-quality work on assigned tasks)</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.b3}}</div>
+                                      </div>
+                    
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">4. Openness for criticism and a commitment to timely improvements</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.b4}}</div>
+                                      </div>
+                    
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">5. Address data quality issues on time</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.b5}}</div>
+                                      </div>
+                          
+                                      <div class="row">
+                                          <div class="col-lg-9 col-md-8 label">6. Use and care of tablets and other devices</div>
+                                          <div class="col-lg-3 col-md-4">{{fEval_unique.b6}}</div>
+                                      </div>
+
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">7. Communication skills with the research community, local administrations, and stakeholders</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.b7}}</div>
+                                      </div>
+
+                                      <div class="row">
+                                        <div class="col-lg-9 col-md-8 label">Total</div>
+                                        <div class="col-lg-3 col-md-4">{{fEval_unique.total}}</div>
+                                      </div>
+                                    </div>
+                                    {% endif %}
+                                    {% endif %}
+                                    {% endfor %} 
+                                  </div>
+                                  {% endif %}
+                                  {% endif %}
+                                  {% endfor %}                                  
+
+
+
+                                </div>
+                              </div>
+                              <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+                              </div>
+                            </div>
+                          </div>
+                        </div><!-- End Large Modal-->
+
+                        {% endif %}
+                        {% endfor %}
+                      </td>
+                    </tr>
+                    <div class="modal fade" id={{out.gps_id}} tabindex="-1">
+                      <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title">{{out.firstName}} {{out.middleName}}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="modal-body">
+                            Non omnis incidunt qui sed occaecati magni asperiores est mollitia. Soluta at et reprehenderit. Placeat autem numquam et fuga numquam. Tempora in facere consequatur sit dolor ipsum. Consequatur nemo amet incidunt est facilis. Dolorem neque recusandae quo sit molestias sint dignissimos.
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+                          </div>
+                        </div>
+                      </div>
+                    </div><!-- End Large Modal-->
+                    {% endfor %}
+                  </tbody>
+                </table>
+
+                
+
+                
+                <form>
+
+                  <input type="hidden" name="position" id="position" value={{position}}> 
+                  <input type="hidden" name="region" id="region" value={{region}}> 
+                  <input type="hidden" name="lang_all" id="lang_all" value={{lang_all}}> 
+                  <input type="hidden" name="gender" id="gender" value={{gender}}> 
+                  <input type="hidden" name="project" id="project" value={{project}}> 
+
+                  <button type="submit" name="download_searched_enums" id="download_searched_enums" class="btn btn-light">
+                      <i class="bi bi-download"> Download List</i>
+                  </button>
+                </form>
+  
+  
+              </div>
+            </div>
+
+            
+  
+          </div>
+        </div>
+      </section>
+    </main>
+  
+  
+  
+  
+  
+  
+  
+  </form>
+  {% endblock %}
+  

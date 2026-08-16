@@ -1,0 +1,891 @@
+{% block title %}Create Project{% endblock %} {% block content
+    %}
+
+
+    <!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+      integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+
+    <!-- Here_start -->
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+  
+    <!-- Favicons -->
+    <link href="assets/img/favicon.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  
+    <!-- Google Fonts -->
+    <link href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  
+    <!-- Vendor CSS Files -->
+
+    <!-- Vendor CSS Files -->
+    <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='assets/vendor/boxicons/css/boxicons.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='assets/vendor/quill/quill.snow.css' )}}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='assets/vendor/quill/quill.bubble.css' )}}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='assets/vendor/remixicon/remixicon.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='assets/vendor/simple-datatables/style.css') }}" rel="stylesheet" type="text/css" />
+  
+    <!-- Template Main CSS File -->
+
+    <link href="{{ url_for('static', filename='assets/css/style.css') }}" rel="stylesheet">
+  
+    <!-- =======================================================
+    * Template Name: NiceAdmin
+    * Template URL: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/
+    * Updated: Apr 20 2024 with Bootstrap v5.3.3
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+
+    <!-- Here_end -->
+
+    <!-- for double-doughnut-chart -->
+    <!-- Include Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Optionally, include Bootstrap for styling -->
+    <!-- <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet"> -->
+
+
+    <!-- Multiple Select start -->
+
+
+    <!-- Multiple Select end -->
+
+  </head>
+  <body>
+    <!-- ======= Header ======= -->
+    <header id="header" class="header fixed-top d-flex align-items-center">
+  
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="{{url_for('views.home')}}" class="logo d-flex align-items-center">
+          <img src="{{ url_for('static', filename='assets/img/logo_gps2.jpg') }}">
+          <span class="d-none d-lg-block" style="font-size: larger;">Field Team &amp; Project</span>
+        </a>
+
+        {% if user.is_authenticated %}
+        <!-- <a class="nav-item nav-link align-items-center" id="home" href="/">Home</a> -->
+        <!-- <a class="nav-item nav-link" id="logout" href="/logout">Logout</a> -->
+        {% else %}
+        <!-- this is going to be removed -->
+        <a class="nav-item nav-link" id="login" href="/login">Login</a> 
+        <a class="nav-item nav-link" id="signUp" href="/sign-up">Sign Up</a>
+        {% endif %}
+        <i class="bi bi-list toggle-sidebar-btn"></i>
+      </div><!-- End Logo -->
+  
+      <!-- <div class="search-bar">
+        <form class="search-form d-flex align-items-center" method="POST" action="#">
+          <input type="text" name="query" placeholder="Search" title="Enter search keyword">
+          <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+        </form>
+      </div> -->
+      <!-- End Search Bar -->
+  
+      <nav class="header-nav ms-auto">
+        <ul class="d-flex align-items-center">
+  
+          <li class="nav-item d-block d-lg-none">
+            <a class="nav-link nav-icon search-bar-toggle " href="#">
+              <i class="bi bi-search"></i>
+            </a>
+          </li><!-- End Search Icon-->
+  
+          <li class="nav-item dropdown">
+  
+            <!-- <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-bell"></i>
+              <span class="badge bg-primary badge-number">4</span>
+            </a> -->
+            <!-- End Notification Icon -->
+  
+            <!-- <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
+              <li class="dropdown-header">
+                You have 4 new notifications
+                <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View all</span></a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="notification-item">
+                <i class="bi bi-exclamation-circle text-warning"></i>
+                <div>
+                  <h4>Lorem Ipsum</h4>
+                  <p>Quae dolorem earum veritatis oditseno</p>
+                  <p>30 min. ago</p>
+                </div>
+              </li>
+  
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="notification-item">
+                <i class="bi bi-x-circle text-danger"></i>
+                <div>
+                  <h4>Atque rerum nesciunt</h4>
+                  <p>Quae dolorem earum veritatis oditseno</p>
+                  <p>1 hr. ago</p>
+                </div>
+              </li>
+  
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="notification-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h4>Sit rerum fuga</h4>
+                  <p>Quae dolorem earum veritatis oditseno</p>
+                  <p>2 hrs. ago</p>
+                </div>
+              </li>
+  
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="notification-item">
+                <i class="bi bi-info-circle text-primary"></i>
+                <div>
+                  <h4>Dicta reprehenderit</h4>
+                  <p>Quae dolorem earum veritatis oditseno</p>
+                  <p>4 hrs. ago</p>
+                </div>
+              </li>
+  
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li class="dropdown-footer">
+                <a href="#">Show all notifications</a>
+              </li>
+  
+            </ul> -->
+            <!-- End Notification Dropdown Items -->
+  
+          </li>
+          <!-- End Notification Nav -->
+  
+          <li class="nav-item dropdown">
+  
+            <!-- <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-chat-left-text"></i>
+              <span class="badge bg-success badge-number">3</span>
+            </a> -->
+            <!-- End Messages Icon -->
+  
+            <!-- <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
+              <li class="dropdown-header">
+                You have 3 new messages
+                <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View all</span></a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="message-item">
+                <a href="#">
+                  <img src="assets/img/messages-1.jpg" alt="" class="rounded-circle">
+                  <div>
+                    <h4>Maria Hudson</h4>
+                    <p>Velit asperiores et ducimus soluta repudiandae labore officia est ut...</p>
+                    <p>4 hrs. ago</p>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="message-item">
+                <a href="#">
+                  <img src="assets/img/messages-2.jpg" alt="" class="rounded-circle">
+                  <div>
+                    <h4>Anna Nelson</h4>
+                    <p>Velit asperiores et ducimus soluta repudiandae labore officia est ut...</p>
+                    <p>6 hrs. ago</p>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="message-item">
+                <a href="#">
+                  <img src="assets/img/messages-3.jpg" alt="" class="rounded-circle">
+                  <div>
+                    <h4>David Muldon</h4>
+                    <p>Velit asperiores et ducimus soluta repudiandae labore officia est ut...</p>
+                    <p>8 hrs. ago</p>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li class="dropdown-footer">
+                <a href="#">Show all messages</a>
+              </li>
+  
+            </ul> -->
+            <!-- End Messages Dropdown Items -->
+  
+          </li><!-- End Messages Nav -->
+  
+          <li class="nav-item dropdown pe-3">
+  
+            <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+              <img src="{{ url_for('static', filename='assets/img/profile-img-gps.jpg') }}" alt="Profile" class="rounded-circle">
+              <span class="d-none d-md-block dropdown-toggle ps-2">{{ user.first_name }} {{ user.last_name }}</span>
+            </a><!-- End Profile Iamge Icon -->
+  
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+              <li class="dropdown-header">
+                <h6>{{ user.first_name }} {{ user.last_name }}</h6>
+                <span>{{ user.position }}</span>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li>
+                <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                  <i class="bi bi-person"></i>
+                  <span>My Profile</span>
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li>
+                <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                  <i class="bi bi-gear"></i>
+                  <span>Account Settings</span>
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li>
+                <a class="dropdown-item d-flex align-items-center" href="pages-faq.html">
+                  <i class="bi bi-question-circle"></i>
+                  <span>Need Help?</span>
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+  
+              <li>
+                <a class="dropdown-item d-flex align-items-center" id="logout" href="/logout">
+                  <i class="bi bi-box-arrow-right"></i>
+                  <span>Sign Out</span>
+                </a>
+              </li>
+  
+            </ul><!-- End Profile Dropdown Items -->
+          </li><!-- End Profile Nav -->
+  
+        </ul>
+      </nav><!-- End Icons Navigation -->
+  
+    </header><!-- End Header -->
+
+
+
+
+    <!-- Multiple Select start -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Include Minimal CSS for Multiselect -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+
+    <!-- Multiple Select end -->
+    
+    
+    <!-- <h1 align="center">OKAYYYYYYYYY</h1> -->
+    
+    <form method="POST">
+    
+      <!-- ======= Sidebar ======= -->
+      <aside id="sidebar" class="sidebar">
+    
+        <ul class="sidebar-nav" id="sidebar-nav">
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.home')}}">
+              <i class="bi bi-grid"></i>
+              <span>Dashboard</span>
+            </a>
+          </li><!-- End Dashboard Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-menu-button-wide"></i><span>Field Team</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.enumerators')}}">
+                  <i class="bi bi-circle"></i><span>Enumerators</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.supervisors')}}">
+                  <i class="bi bi-circle"></i><span>Supervisors</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.coordinators')}}">
+                  <i class="bi bi-circle"></i><span>Coordinators</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Components Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#forms-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-journal-text"></i><span>Projects</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="forms-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.capi_projects')}}">
+                  <i class="bi bi-circle"></i><span>Capi Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.cati_projects')}}">
+                  <i class="bi bi-circle"></i><span>Cati Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.capi_evaluations')}}">
+                  <i class="bi bi-circle"></i><span>Capi Evaluations</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.cati_evaluations')}}">
+                  <i class="bi bi-circle"></i><span>Cati Evaluations</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Forms Nav -->
+    
+          <!-- <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-layout-text-window-reverse"></i><span>Applications</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="tables-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.create_profile')}}">
+                  <i class="bi bi-circle"></i><span>Enumerators Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Supervisors Application</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Coordinators Application</span>
+                </a>
+              </li>
+            </ul>
+          </li> -->
+          <!-- End Tables Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-bar-chart"></i><span>Onging Project</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="charts-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="{{url_for('views.create_project')}}" class="active">
+                  <i class="bi bi-circle"></i><span>Create Project</span>
+                </a>
+              </li>
+              <li>
+                <a href="{{url_for('views.create_profile')}}">
+                  <i class="bi bi-circle"></i><span>Create Profile</span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-circle"></i><span>Follow Up</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Charts Nav -->
+    
+          <li class="nav-heading">Pages</li>
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.users_profile')}}">
+              <i class="bi bi-person"></i>
+              <span>Profile</span>
+            </a>
+          </li><!-- End Profile Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-question-circle"></i>
+              <span>Help</span>
+            </a>
+          </li><!-- End F.A.Q Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="#">
+              <i class="bi bi-envelope"></i>
+              <span>Contact</span>
+            </a>
+          </li><!-- End Contact Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="{{url_for('views.register')}}">
+              <i class="bi bi-card-list"></i>
+              <span>Register</span>
+            </a>
+          </li><!-- End Register Page Nav -->
+    
+          <li class="nav-item">
+            <a class="nav-link collapsed" id="login" href="/login">
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Login</span>
+            </a>
+          </li><!-- End Login Page Nav -->
+    
+        </ul>
+    
+      </aside><!-- End Sidebar-->
+    
+    
+      <main id="main" class="main">
+
+        <div class="pagetitle">
+            <h1>Create Project</h1>
+            <nav>
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{url_for('views.home')}}">Home</a></li>
+                <li class="breadcrumb-item active">Ongoing Projects</li>
+                <li class="breadcrumb-item active">Create Projects</li>
+              </ol>
+            </nav>
+        </div><!-- End Page Title -->
+
+        <!-- Messages-Start -->
+        {% for message in get_flashed_messages()%}
+        <div class="col-lg-8">
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>{{ message }}</strong>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        </div>
+        {%endfor%}
+        <!-- Messages-End -->
+
+        <section class="section">
+          <form method="POST" class="row g-3 needs-validation" novalidate>
+            <div class="row">
+                <div class="col-lg-8">
+
+                    <div class="card">
+                      <div class="card-body">
+
+                        <div class="pt-4 pb-2">
+                          <h5 class="card-title text-center pb-0 fs-4">Create Projects</h5>
+                          <p class="text-center small">Fill project details...</p>
+                        </div>
+
+                        <!-- <form method="POST" class="row g-3 needs-validation" novalidate> -->
+                        
+                        <div class="row mb-3">
+                          <label for="inputText" class="col-sm-3 col-form-label">Project Name</label>
+                          <div class="col-sm-9">
+                            <input type="text" class="form-control" name="project_name" id="project_name" placeholder="Project Name" >
+                          </div>
+                        </div>
+                        <div class="row mb-3">
+                          <label class="col-sm-3 col-form-label">Project Type</label>
+                          <div class="col-sm-9">
+                            <select class="form-select" aria-label="Default select example" name="project_type" id="project_type">
+                              <option selected value="capi_quant">Capi Quantitative </option>
+                              <option value="capi_qual">Capi Quanlitative</option>
+                              <option value="cati_quant">Cati Quantitative</option>
+                              <option value="cati_qual">Cati Quanlitative</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="row mb-3">
+                          <label for="inputDate" class="col-sm-3 col-form-label">Start Date</label>
+                          <div class="col-sm-9">
+                            <input type="date" class="form-control" name="start_date" id="start_date">
+                          </div>
+                        </div>
+
+                        <div class="row mb-3">
+                          <label for="inputDate" class="col-sm-3 col-form-label">End Date</label>
+                          <div class="col-sm-9">
+                            <input type="date" class="form-control" name="end_date" id="end_date">
+                          </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                          <label for="description" class="col-sm-3 col-form-label">Project Description</label>
+                          <div class="col-sm-9">
+                            <textarea class="form-control" name="project_description" id="project_description" placeholder="Project Description" style="height: 100px"></textarea>
+                          </div>
+                        </div>
+
+                        <div class="row mb-3">
+                          <label class="col-sm-3 col-form-label">Project Status</label>
+                          <div class="col-sm-9">
+                            <select class="form-select" aria-label="Default select example" name="project_status" id="project_status">
+                                <option selected value="onging">Ongoing</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                          </div>
+                        </div>
+                              
+                        <!-- </form> -->
+
+                        <div class="pt-4 pb-2">
+                          <!-- <h5 class="card-title text-center pb-0 fs-4">Select Team</h5> -->
+                          <p class="text-center small">Please slect enumerators and supervisors...</p>
+                        </div>
+
+                        <!-- Multiselect Section -->
+                        <!-- Qualitative Enumerator -->
+                        <div id="multiselect-container" class="row mb-3">
+                          <label for="qual_enums" class="col-sm-3 col-form-label">Qualitative Enumerators:</label>
+                          <div class="col-sm-9">
+                            <select id="qual_enums" name="qual_enums[]" class="selectpicker" multiple data-live-search="true" data-width="620px">
+                              {% for qual_enums in qual_enums %}
+                                <option value={{qual_enums.gps_id}}>{{qual_enums.firstName}} {{qual_enums.middleName}} {{qual_enums.lastName}} ({{qual_enums.sex}}) ({{qual_enums.region}})</option>
+                              {% endfor %} 
+                            </select>
+
+                          </div>
+                        </div> 
+                        
+                        <!-- Quantitative Enumerator -->
+
+                        <div id="multiselect-container" class="row mb-3">
+                          <label for="quant_enums" class="col-sm-3 col-form-label">Quantitative Enumerators:</label>
+                          <div class="col-sm-9">
+                            <select id="quant_enums" name="quant_enums[]" class="selectpicker" multiple data-live-search="true" data-width="620px">
+                              {% for quant_enums in quant_enums %}
+                                <option value={{quant_enums.gps_id}}>{{quant_enums.firstName}} {{quant_enums.middleName}} {{quant_enums.lastName}} ({{quant_enums.sex}}) ({{quant_enums.region}})</option>
+                              {% endfor %} 
+                            </select>
+
+                          </div>
+                        </div>
+
+                        <!-- Supervisor Section -->
+                        <div id="multiselect-container" class="row mb-3">
+                          <label for="super" class="col-sm-3 col-form-label">Supervisors:</label>
+                          <div class="col-sm-9">
+                            <select id="super" name="super[]" class="selectpicker" multiple data-live-search="true" data-width="620px">
+                              {% for super in super %}
+                                <option value={{super.gps_id}}>{{super.firstName}} {{super.middleName}} {{super.lastName}} ({{super.sex}}) ({{super.region}})</option>
+                              {% endfor %} 
+                            </select>
+
+                          </div>
+                        </div>
+
+                        <!-- Coordinator Section -->
+                        <div id="multiselect-container" class="row mb-3">
+                          <label for="coor" class="col-sm-3 col-form-label">Coordinator:</label>
+                          <div class="col-sm-9">
+                            <select id="coor" name="coor[]" class="selectpicker" multiple data-live-search="true" data-width="620px">
+                              {% for coor in coor %}
+                                <option value={{coor.gps_id}}>{{coor.firstName}} {{coor.middleName}} {{coor.lastName}} ({{coor.sex}}) ({{coor.region}})</option>
+                              {% endfor %} 
+                            </select>
+
+                          </div>
+                        </div>
+
+                        <!-- Include Required JS -->
+                        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+                        <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+
+                        <!-- Initialize Selectpicker -->
+                        <!-- Initialize Multiselect -->
+                        
+                        <script>
+                          $(document).ready(function() {
+                              $('#qual_enums').selectpicker();
+                          });
+                        </script>
+                        <script>
+                          $(document).ready(function() {
+                              $('#quant_enums').selectpicker();
+                          });
+                        </script>
+                        <script>
+
+                          $(document).ready(function() {
+                              $('#super').selectpicker();
+                          });
+                        </script>
+                        <script>
+
+                          $(document).ready(function() {
+                              $('#coor').selectpicker();
+                          });
+                        </script>
+                        
+
+                        <style>
+                          #multiselect-container .dropdown-toggle {
+                              border: 1px solid #ccc;
+                              border-radius: 4px;
+                              font-size: 14px;
+                          }
+
+                          #multiselect-container .dropdown-menu {
+                              max-height: auto;
+                              overflow-y: auto;
+                          }
+                        </style>
+
+                        <br>
+
+                        <div class="row mb-3">
+                          <button class="btn btn-primary" type="submit" name="project_general_info" id="project_general_info" value="project_general_info">Create Project</button>
+                        </div>
+
+
+                      </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+
+
+                  <div class="row">
+                    <div class="col-lg-12">
+                
+                      <div class="card">
+                        
+                        <div class="card-body">
+                          <h5 class="card-title">Projects</h5>
+            
+                          <!-- Default Accordion -->
+                          <div class="accordion" id="accordionExample">
+                            {% for project in project|reverse %}
+                            <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#{{project.project_id}}" aria-expanded="true" aria-controls="{{project.project_id}}">
+                                  {{project.project_name}}
+                                </button>
+                              </h2>
+                              <div id="{{project.project_id}}" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                <div class="accordion-body">
+
+                                  <div class="accordion-body">
+                                    <strong>Description:</strong>
+                                    <div class="truncate">{{project.description}}</div>
+
+                                    <style>
+                                      .truncate {
+                                        width: 300px; /* Set your desired width */
+                                        white-space: nowrap;
+                                        overflow: hidden;
+                                        text-overflow: ellipsis;
+                                      }
+                                    </style>
+                                     
+                                    <br>
+                                    <strong>Duration:</strong> {{project.start_date}} - {{project.end_date}}
+                                    <br>
+                                    <strong>Status:</strong> {{project.project_status}}
+                                    <br>
+                                    <strong>Teams:</strong><button type="submit" name="show_team" id="show_team" value={{project.project_id}} class="btn btn-light">see details</button>
+                                    {% if project.project_id in teams_by_project %}
+                                      {% for team in teams_by_project[project.project_id] %}
+                                        <p>{{ team.name }}</p>
+                                      {% endfor %}
+                                    {% else %}
+                                      <p>No teams assigned</p>
+                                    {% endif %} 
+                                    <br>
+                                    
+                                    <!-- Delete Project -->
+                                    <!-- Vertically centered Modal -->
+                                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{project.project_id}}">
+                                      Delete Project
+                                    </button>
+                                    <div class="modal fade" id="deleteModal{{project.project_id}}" tabindex="-1">
+                                      <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                          <div class="modal-header">
+                                            <h5 class="modal-title">Delete Project: {{project.project_name}}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                          </div>
+                                          <div class="modal-body">
+                                            This action is permanent! Are you sure you want to delete this project?
+                                          </div>
+                                          <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                                            <button type="submit" name="delete_project" id="delete_project" value="{{project.project_id}}" class="btn btn-danger">Yes Delete</button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div><!-- End Vertically centered Modal-->
+
+
+
+
+                                  
+                                  </div>
+
+                                </div>
+                              </div>
+                            </div>
+                            {% endfor %}
+                            
+                          </div><!-- End Default Accordion Example -->
+            
+                        </div>
+                        
+                      </div>
+                      
+                    </div>
+                    
+                  </div>
+                
+                </div>
+            </div>
+          </form>
+        </section>
+
+
+
+      </main>
+
+    </form>
+    {% endblock %}
+
+
+    <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+    crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- <script
+      src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+      crossorigin="anonymous"
+    ></script> -->
+
+  <!-- NEW Start-->
+
+   <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>Green Professional Services</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">
+      <!-- All the links in the footer should remain intact. -->
+      <!-- You can delete the links only if you purchased the pro version. -->
+      <!-- Licensing information: https://bootstrapmade.com/license/ -->
+      <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
+      Designed by <a href="https://greenproffs.com/">greenproffs</a>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/apexcharts/apexcharts.min.js') }}">
+  </script>
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}">
+  </script>
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/chart.js/chart.min.js') }}">
+  </script>
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/echarts/echarts.min.js') }}">
+  </script>
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/quill/quill.min.js') }}">
+  </script>
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/simple-datatables/simple-datatables.js') }}">
+  </script>
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/tinymce/tinymce.min.js') }}">
+  </script>
+  <script
+    type="text/javascript"
+    src="{{ url_for('static', filename='assets/vendor/php-email-form/validate.js') }}">
+  </script>
+
+
+  <!-- Template Main JS File -->
+  <script
+  type="text/javascript"
+  src="{{ url_for('static', filename='assets/js/main.js') }}">
+  </script>
+
+
+
+
+
+  <!-- NEW End-->
+
+
+
+
+
+</body>
+</html>
