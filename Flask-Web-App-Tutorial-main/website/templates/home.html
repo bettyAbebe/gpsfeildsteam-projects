@@ -514,6 +514,82 @@
               </div>
             </div><!-- End Reports -->
 
+            <!-- Field Resource Pyramid -->
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body pb-0">
+                  <h5 class="card-title">Field Resource Pyramid <span>| All</span></h5>
+                  
+                  <div id="pyramidChart" style="min-height: 400px;" class="echart"></div>
+
+                  <script>
+                    document.addEventListener("DOMContentLoaded", () => {
+                      var coorCount = {{ coor|length }};
+                      var supeCount = {{ supe|length }};
+                      var enumCount = {{ qenums|length }} + {{ qtenums|length }};
+
+                      var myChart = echarts.init(document.querySelector("#pyramidChart"));
+                      myChart.setOption({
+                        tooltip: {
+                          trigger: 'item',
+                          formatter: '{b} : {c}'
+                        },
+                        toolbox: {
+                          feature: {
+                            saveAsImage: {}
+                          }
+                        },
+                        legend: {
+                          data: ['Team Leaders', 'Field Supervisors', 'Enumerators']
+                        },
+                        series: [
+                          {
+                            name: 'Field Resources',
+                            type: 'funnel',
+                            left: '10%',
+                            top: 60,
+                            bottom: 60,
+                            width: '80%',
+                            min: 0,
+                            max: Math.max(coorCount, supeCount, enumCount, 1),
+                            minSize: '0%',
+                            maxSize: '100%',
+                            sort: 'descending',
+                            gap: 2,
+                            label: {
+                              show: true,
+                              position: 'inside'
+                            },
+                            labelLine: {
+                              length: 10,
+                              lineStyle: {
+                                width: 1,
+                                type: 'solid'
+                              }
+                            },
+                            itemStyle: {
+                              borderColor: '#fff',
+                              borderWidth: 1
+                            },
+                            emphasis: {
+                              label: {
+                                fontSize: 20
+                              }
+                            },
+                            data: [
+                              { value: coorCount, name: 'Team Leaders' },
+                              { value: supeCount, name: 'Field Supervisors' },
+                              { value: enumCount, name: 'Enumerators' }
+                            ]
+                          }
+                        ]
+                      });
+                    });
+                  </script>
+                </div>
+              </div>
+            </div><!-- End Field Resource Pyramid -->
+
             <!-- Recent Sales -->
             <div class="col-12">
               <div class="card recent-sales overflow-auto">
@@ -696,6 +772,70 @@
             </div>
 
           </div><!-- End Website Traffic -->
+
+          <!-- Linguistic Coverage -->
+          <div class="card">
+            <div class="card-body pb-0">
+              <h5 class="card-title">Linguistic Coverage <span>| All</span></h5>
+
+              <div id="radarChart" style="min-height: 400px;" class="echart"></div>
+
+              <script>
+                document.addEventListener("DOMContentLoaded", () => {
+                  var lenumsData = [
+                    {{lenums[0]}}, {{lenums[1]}}, {{lenums[2]}}, {{lenums[3]}}, 
+                    {{lenums[4]}}, {{lenums[5]}}, {{lenums[6]}}, {{lenums[7]}}, 
+                    {{lenums[8]}}, {{lenums[9]}}, {{lenums[10]}}, {{lenums[11]}}
+                  ];
+                  var lsupersData = [
+                    {{lsupers[0]}}, {{lsupers[1]}}, {{lsupers[2]}}, {{lsupers[3]}}, 
+                    {{lsupers[4]}}, {{lsupers[5]}}, {{lsupers[6]}}, {{lsupers[7]}}, 
+                    {{lsupers[8]}}, {{lsupers[9]}}, {{lsupers[10]}}, {{lsupers[11]}}
+                  ];
+                  
+                  var maxVal = Math.max(...lenumsData, ...lsupersData) + 5;
+
+                  var radarChart = echarts.init(document.querySelector("#radarChart"));
+                  radarChart.setOption({
+                    legend: {
+                      data: ['Enumerators', 'Supervisors'],
+                      bottom: 'bottom'
+                    },
+                    radar: {
+                      indicator: [
+                        { name: 'Afan Oromo', max: maxVal },
+                        { name: 'Afarigna', max: maxVal },
+                        { name: 'Agnwak', max: maxVal },
+                        { name: 'Amharic', max: maxVal },
+                        { name: 'Gamao', max: maxVal },
+                        { name: 'Guragenga', max: maxVal },
+                        { name: 'Hadiya', max: maxVal },
+                        { name: 'Nuer', max: maxVal },
+                        { name: 'Sidamigna', max: maxVal },
+                        { name: 'Somaligna', max: maxVal },
+                        { name: 'Tigrigna', max: maxVal },
+                        { name: 'Wolayta', max: maxVal }
+                      ]
+                    },
+                    series: [{
+                      name: 'Linguistic Coverage',
+                      type: 'radar',
+                      data: [
+                        {
+                          value: lenumsData,
+                          name: 'Enumerators'
+                        },
+                        {
+                          value: lsupersData,
+                          name: 'Supervisors'
+                        }
+                      ]
+                    }]
+                  });
+                });
+              </script>
+            </div>
+          </div><!-- End Linguistic Coverage -->
 
 
 

@@ -355,7 +355,7 @@ def home():
     df_quant = pd.DataFrame([vars(q) for q in all_quant])
     df_super = pd.DataFrame([vars(s) for s in all_super])
     df_coord = pd.DataFrame([vars(c) for c in all_coord])
-    df_proj = pd.DataFrame([vars(p) for p in all_proj])
+    df_proj = pd.DataFrame([{**vars(p), 'supervisors': ','.join([s.gps_id for s in p.supervisor_personnel]), 'enumerators': ','.join([e.gps_id for e in p.enumerator_personnel])} for p in all_proj])
     df_team = pd.DataFrame([vars(t) for t in all_team])
 
     lqenums = get_with_lan(df_quali)
@@ -458,7 +458,7 @@ def enumerators():
     df_quant = pd.DataFrame([vars(q) for q in all_quant])
     df_super = pd.DataFrame([vars(s) for s in all_super])
     df_coord = pd.DataFrame([vars(c) for c in all_coord])
-    df_proj = pd.DataFrame([vars(p) for p in all_proj])
+    df_proj = pd.DataFrame([{**vars(p), 'supervisors': ','.join([s.gps_id for s in p.supervisor_personnel]), 'enumerators': ','.join([e.gps_id for e in p.enumerator_personnel])} for p in all_proj])
     df_team = pd.DataFrame([vars(t) for t in all_team])
     df_teval = pd.DataFrame([vars(t) for t in t_eval])
     df_feval = pd.DataFrame([vars(t) for t in f_eval])
@@ -861,10 +861,13 @@ def enumerators():
 
 
 ############################################################################################################################################
+    lqenums = get_with_lan(df_quali)
+    lqnenums = get_with_lan(df_quant)
+    lenums = add_qln(lqenums,lqnenums)
 
     return render_template("enumerators.html", user=current_user,all_qual=all_quali,all_quant=all_quant, rqenums = rqenums, rqnenums=rqnenums,
                            qbachp=qbachp,qnbachp=qnbachp,qmasp=qmasp,qnmasp=qnmasp,projects=projects,teams=teams,df_proj=df_proj,tEval_unique=tEval_unique,
-                           fEval_unique=fEval_unique)
+                           fEval_unique=fEval_unique, lenums=lenums)
 
 
 
@@ -948,7 +951,7 @@ def download_searched_enums():
     df_quant = pd.DataFrame([vars(q) for q in all_quant])
     df_super = pd.DataFrame([vars(s) for s in all_super])
     df_coord = pd.DataFrame([vars(c) for c in all_coord])
-    df_proj = pd.DataFrame([vars(p) for p in all_proj])
+    df_proj = pd.DataFrame([{**vars(p), 'supervisors': ','.join([s.gps_id for s in p.supervisor_personnel]), 'enumerators': ','.join([e.gps_id for e in p.enumerator_personnel])} for p in all_proj])
     df_team = pd.DataFrame([vars(t) for t in all_team])
     df_teval = pd.DataFrame([vars(t) for t in t_eval])
     df_feval = pd.DataFrame([vars(t) for t in f_eval])
@@ -1122,19 +1125,20 @@ def supervisors():
     df_quant = pd.DataFrame([vars(q) for q in all_quant])
     df_super = pd.DataFrame([vars(s) for s in all_super])
     df_coord = pd.DataFrame([vars(c) for c in all_coord])
-    df_proj = pd.DataFrame([vars(p) for p in all_proj])
+    df_proj = pd.DataFrame([{**vars(p), 'supervisors': ','.join([s.gps_id for s in p.supervisor_personnel]), 'enumerators': ','.join([e.gps_id for e in p.enumerator_personnel])} for p in all_proj])
     df_team = pd.DataFrame([vars(t) for t in all_team])
 
     sbach = Personnel.query.filter_by(role='supervisor').filter_by(qualification='BA or BSC').all()
     smas = Personnel.query.filter_by(role='supervisor').filter_by(qualification='MA or MSC').all()
 
-    sbachp = int((len(sbach)/len(all_super))*100)
-    smasp = int((len(smas)/len(all_super))*100)
+    sbachp = int((len(sbach)/len(all_super))*100) if len(all_super) > 0 else 0
+    smasp = int((len(smas)/len(all_super))*100) if len(all_super) > 0 else 0
     rsupers = get_with_reg(df_super)
+    lsupers = get_with_lan(df_super)
 
 
     return render_template("supervisors.html", user=current_user,all_super=all_super,df_super=df_super,sbachp=sbachp,smasp=smasp,projects=projects,
-                           teams=teams,df_proj=df_proj,rsupers=rsupers)
+                           teams=teams,df_proj=df_proj,rsupers=rsupers,lsupers=lsupers)
 
 
 @views.route('/coordinators', methods=['GET', 'POST'])
@@ -1157,19 +1161,20 @@ def coordinators():
     df_quant = pd.DataFrame([vars(q) for q in all_quant])
     df_super = pd.DataFrame([vars(s) for s in all_super])
     df_coord = pd.DataFrame([vars(c) for c in all_coord])
-    df_proj = pd.DataFrame([vars(p) for p in all_proj])
+    df_proj = pd.DataFrame([{**vars(p), 'supervisors': ','.join([s.gps_id for s in p.supervisor_personnel]), 'enumerators': ','.join([e.gps_id for e in p.enumerator_personnel])} for p in all_proj])
     df_team = pd.DataFrame([vars(t) for t in all_team])
 
     cbach = Personnel.query.filter_by(role='coordinator').filter_by(qualification='BA or BSC').all()
     cmas = Personnel.query.filter_by(role='coordinator').filter_by(qualification='MA or MSC').all()
 
-    cbachp = int((len(cbach)/len(all_coord))*100)
-    cmasp = int((len(cmas)/len(all_coord))*100)
+    cbachp = int((len(cbach)/len(all_coord))*100) if len(all_coord) > 0 else 0
+    cmasp = int((len(cmas)/len(all_coord))*100) if len(all_coord) > 0 else 0
     rcoors = get_with_reg(df_coord)
+    lcoors = get_with_lan(df_coord)
 
 
     return render_template("coordinators.html", user=current_user,all_coord=all_coord,df_coord=df_coord,cbachp=cbachp,cmasp=cmasp,projects=projects,
-                           teams=teams,df_proj=df_proj,rcoors=rcoors)
+                           teams=teams,df_proj=df_proj,rcoors=rcoors,lcoors=lcoors)
 
 #capi_projects
 @views.route('/capi_projects', methods=['GET', 'POST'])

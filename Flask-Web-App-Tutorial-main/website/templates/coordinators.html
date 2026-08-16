@@ -459,6 +459,68 @@
 
         </div>
 
+        <!-- Language Chart Row -->
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Coordinators Across Languages</h5>
+                <div id="langColumnChart"></div>
+                <script>
+                  document.addEventListener("DOMContentLoaded", () => {
+                    var langs = ['Afan Oromo','Afarigna','Agnwak','Amharic','Gamao','Guragenga','Hadiya','Nuer','Sidamigna','Somaligna','Tigrigna','Wolayta'];
+                    var ql_data = [{{lcoors[0]}}, {{lcoors[1]}}, {{lcoors[2]}}, {{lcoors[3]}}, {{lcoors[4]}}, {{lcoors[5]}}, {{lcoors[6]}}, {{lcoors[7]}}, {{lcoors[8]}}, {{lcoors[9]}}, {{lcoors[10]}}, {{lcoors[11]}}];
+                    
+                    new ApexCharts(document.querySelector("#langColumnChart"), {
+                      series: [{
+                        name: 'Coordinators',
+                        data: ql_data
+                      }],
+                      chart: {
+                        type: 'bar',
+                        height: 400
+                      },
+                      plotOptions: {
+                        bar: {
+                          horizontal: false,
+                          columnWidth: '55%',
+                          endingShape: 'rounded'
+                        },
+                      },
+                      dataLabels: {
+                        enabled: false
+                      },
+                      stroke: {
+                        show: true,
+                        width: 2,
+                        colors: ['transparent']
+                      },
+                      xaxis: {
+                        categories: langs,
+                      },
+                      yaxis: {
+                        title: {
+                          text: '# (registered)'
+                        }
+                      },
+                      fill: {
+                        opacity: 1
+                      },
+                      tooltip: {
+                        y: {
+                          formatter: function(val) {
+                            return "# " + val + " registered"
+                          }
+                        }
+                      }
+                    }).render();
+                  });
+                </script>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <section class="section">
